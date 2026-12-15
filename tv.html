@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noor Queue — TV Display v11</title>
+<title>Noor Queue — TV Display</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -27,75 +27,6 @@ svg{display:block}
 
 #tvView{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 #tvBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-
-/* TV Flash overlay */
-.tv-flash{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:radial-gradient(circle at center,rgba(var(--primary-rgb),.25),transparent 70%);
-  opacity:0;
-  z-index:1;
-  transition:opacity .3s;
-}
-.tv-flash.flash{
-  animation:tvFlashAnim .8s ease;
-}
-@keyframes tvFlashAnim{
-  0%{opacity:0}
-  20%{opacity:.9}
-  100%{opacity:0}
-}
-
-/* TV Particle burst */
-.tv-particle{
-  position:fixed;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--primary);
-  box-shadow:0 0 10px var(--primary),
-             0 0 20px var(--primary);
-  pointer-events:none;
-  z-index:5;
-  animation:particleBurst 1.2s ease-out forwards;
-}
-@keyframes particleBurst{
-  0%{transform:translate(0,0) scale(1);opacity:1}
-  100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}
-}
-
-/* TV Announcement Banner */
-.tv-announce-banner{
-  position:fixed;
-  top:15vh;
-  left:50%;
-  transform:translateX(-50%) translateY(-100px);
-  z-index:8;
-  padding:1.5vh 3vw;
-  border-radius:16px;
-  background:linear-gradient(135deg,rgba(var(--primary-rgb),.25),rgba(var(--accent-rgb),.2));
-  border:2px solid var(--primary);
-  box-shadow:0 0 40px rgba(var(--primary-rgb),.6),
-             0 0 80px rgba(var(--primary-rgb),.3);
-  font-family:'Orbitron',sans-serif;
-  font-size:2.6vh;
-  font-weight:900;
-  color:#fff;
-  text-shadow:0 0 15px var(--primary);
-  letter-spacing:2px;
-  opacity:0;
-  transition:all .5s cubic-bezier(.2,.8,.2,1);
-  pointer-events:none;
-  backdrop-filter:blur(12px);
-  text-align:center;
-  max-width:80vw;
-}
-.tv-announce-banner.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-
 .tv-content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;
   padding:2vh 2.5vw;gap:1.8vh}
 
@@ -383,9 +314,6 @@ svg{display:block}
 <body>
 <div id="tvView">
   <canvas id="tvBg"></canvas>
-  <div class="tv-flash" id="tvFlash"></div>
-  <div class="tv-announce-banner" id="tvAnnounceBanner"></div>
-
   <div class="tv-content">
     <header class="tv-header">
       <div class="tv-brand">
@@ -468,7 +396,6 @@ const ANNOUNCE_TEXTS = {
 const DEFAULT_STATE = {
   settings:{
     name:'Noor Queue', startNumber:0, theme:'cyan',
-    audioOwner:'control',
     logoData:null,
     voiceEnabled:true, chimeEnabled:true, volume:0.8,
     language:'th', showPrev:3, showNext:3, muted:false,
@@ -481,17 +408,15 @@ const DEFAULT_STATE = {
   announceKey:null,
 };
 let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-const STORAGE_KEY = 'noor-queue-state-v11';
-const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue') : null;
-let ws = null, wsConnected = false;
+
+// ============================================================
+//  GitHub Pages: BroadcastChannel + localStorage ONLY
+// ============================================================
+const STORAGE_KEY = 'noor-queue-gh-v10';
+const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue-gh') : null;
 let lastCallSeq = -1;
 let lastAnnounceSeq = 0;
 let lastCurrent = -1, lastCalled = null;
-
-/* 🔒 AUDIO OWNERSHIP — TV = silent display */
-function isAudioOwner(){
-  return false; // TV ไม่เล่นเสียง — Control เป็นเจ้าของเสียง
-}
 
 function loadState(){
   try{
@@ -530,27 +455,10 @@ window.addEventListener('storage', (e) => {
 });
 
 function connectWS(){
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const host = location.hostname || 'localhost';
-  try{
-    ws = new WebSocket(`${proto}://${host}:8765`);
-    ws.onopen = () => { wsConnected = true; };
-    ws.onmessage = (e) => {
-      try{
-        const msg = JSON.parse(e.data);
-        if(msg.type === 'state'){
-          state = deepMerge(state, msg.state);
-          applyTheme(state.settings.theme);
-          handleStateUpdate();
-        }
-      }catch(err){}
-    };
-    ws.onclose = () => { wsConnected = false; setTimeout(connectWS, 3000); };
-    ws.onerror = () => { wsConnected = false; };
-  }catch(e){}
+  // GitHub Pages: no WebSocket
 }
 
-/* AUDIO — all silent (TV) */
+/* AUDIO */
 let audioCtx = null;
 function ensureAudio(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
@@ -558,7 +466,6 @@ function ensureAudio(){
   return audioCtx;
 }
 function playChime(){
-  if(!isAudioOwner()) return; // 🔒 TV silent
   if(state.settings.muted) return;
   const ctx = ensureAudio(); if(!ctx) return;
   const vol = state.settings.volume, now = ctx.currentTime;
@@ -574,62 +481,89 @@ function playChime(){
   });
 }
 
-/* Visual effects — TV uses these instead of audio */
-function flashTVScreen(){
-  const el = document.getElementById('tvFlash');
-  if(!el) return;
-  el.classList.remove('flash');
-  void el.offsetWidth;
-  el.classList.add('flash');
+/* SPEECH QUEUE */
+const THAI_DIGITS = {'0':'ศูนย์','1':'หนึ่ง','2':'สอง','3':'สาม','4':'สี่',
+  '5':'ห้า','6':'หก','7':'เจ็ด','8':'แปด','9':'เก้า'};
+function numberToThaiDigits(num){
+  return String(num).padStart(2,'0').split('').map(d => THAI_DIGITS[d] || d).join('');
 }
+const activeSpeechResolvers = new Set();
+const tvSpeechQueue = [];
+let tvSpeechBusy = false;
 
-function tvParticleBurst(){
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  const count = 30;
-  for(let i = 0; i < count; i++){
-    const p = document.createElement('div');
-    p.className = 'tv-particle';
-    const angle = (Math.PI * 2 * i) / count;
-    const dist = 200 + Math.random() * 300;
-    const tx = Math.cos(angle) * dist;
-    const ty = Math.sin(angle) * dist;
-    p.style.left = cx + 'px';
-    p.style.top = cy + 'px';
-    p.style.setProperty('--tx', tx + 'px');
-    p.style.setProperty('--ty', ty + 'px');
-    p.style.animationDelay = (Math.random() * 0.1) + 's';
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 1300);
+function cancelAllSpeech(){
+  tvSpeechQueue.length = 0;
+  if('speechSynthesis' in window) try{ speechSynthesis.cancel(); }catch(e){}
+  for(const fn of [...activeSpeechResolvers]){
+    try{ fn(); }catch(e){}
   }
+  activeSpeechResolvers.clear();
+  tvSpeechBusy = false;
 }
-
-function showTVAnnounceBanner(text){
-  if(!text) return;
-  const banner = document.getElementById('tvAnnounceBanner');
-  if(!banner) return;
-  banner.textContent = text;
-  banner.classList.add('show');
-  clearTimeout(banner._t);
-  banner._t = setTimeout(() => banner.classList.remove('show'), 4500);
-}
-
 function tvChimeAndSpeak(num){
-  // 🔒 TV ไม่เล่นเสียง — แค่ visual effects
-  const numEl = document.getElementById('tvCurrent');
-  if(numEl){
-    numEl.classList.remove('pulse');
-    void numEl.offsetWidth;
-    numEl.classList.add('pulse');
-  }
-  flashTVScreen();
-  tvParticleBurst();
+  tvSpeechQueue.push({ type:'queue', num, chime: true });
+  processTVSpeechQueue();
 }
-
 function tvChimeAndMessage(text){
-  // 🔒 TV ไม่เล่นเสียง — แค่ visual effects
-  flashTVScreen();
-  if(text) showTVAnnounceBanner(text);
+  tvSpeechQueue.push({ type:'text', text, chime: true });
+  processTVSpeechQueue();
+}
+async function processTVSpeechQueue(){
+  if(tvSpeechBusy) return;
+  tvSpeechBusy = true;
+  while(tvSpeechQueue.length > 0){
+    const item = tvSpeechQueue.shift();
+    if(item.chime && state.settings.chimeEnabled) playChime();
+    if(item.chime) await new Promise(r => setTimeout(r, 800));
+    try{ await tvPlayUtterance(item); }catch(e){}
+  }
+  tvSpeechBusy = false;
+}
+function tvPlayUtterance(item){
+  return new Promise(resolve => {
+    if(state.settings.muted || !state.settings.voiceEnabled || !('speechSynthesis' in window)){
+      resolve(); return;
+    }
+    const startTime = Date.now();
+    const minDuration = 2200;
+    const lang = state.settings.language;
+    let text, utterLang;
+
+    if(item.type === 'text'){
+      text = item.text;
+      utterLang = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-US' : 'th-TH';
+    } else {
+      const num = item.num;
+      if(lang === 'ar'){ text = `الرقم ${num}، يرجى التوجه إلى الشباك`; utterLang = 'ar-SA'; }
+      else if(lang === 'en'){ text = `Number ${String(num).padStart(2,'0').split('').join(' ')}, please proceed to the counter`; utterLang = 'en-US'; }
+      else { text = `คิวหมายเลข ${numberToThaiDigits(num)} กรุณาเข้าที่เคาน์เตอร์`; utterLang = 'th-TH'; }
+    }
+
+    let finished = false;
+    const finish = () => {
+      if(finished) return;
+      finished = true;
+      activeSpeechResolvers.delete(finish);
+      const elapsed = Date.now() - startTime;
+      if(elapsed < minDuration) setTimeout(resolve, minDuration - elapsed);
+      else resolve();
+    };
+    activeSpeechResolvers.add(finish);
+
+    try{
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = utterLang; u.rate = 0.85; u.pitch = 1; u.volume = state.settings.volume;
+      const voices = speechSynthesis.getVoices();
+      if(lang === 'th'){
+        const th = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+        if(th) u.voice = th;
+      }
+      u.onend = finish;
+      u.onerror = finish;
+      setTimeout(finish, 15000);
+      speechSynthesis.speak(u);
+    }catch(e){ finish(); }
+  });
 }
 
 /* PRAYER TIMES */
@@ -819,7 +753,12 @@ function handleStateUpdate(){
     lastCallSeq = curSeq;
   } else if(curSeq !== lastCallSeq && curEventNum >= 0){
     lastCallSeq = curSeq;
-    // 🔒 Visual only — TV ไม่เล่นเสียง
+    const numEl = document.getElementById('tvCurrent');
+    if(numEl){
+      numEl.classList.remove('pulse');
+      void numEl.offsetWidth;
+      numEl.classList.add('pulse');
+    }
     tvChimeAndSpeak(curEventNum);
   }
 
@@ -829,8 +768,7 @@ function handleStateUpdate(){
   } else if(curAnnSeq !== lastAnnounceSeq && state.announceKey){
     lastAnnounceSeq = curAnnSeq;
     const text = ANNOUNCE_TEXTS[state.announceKey]?.[state.settings.language] || ANNOUNCE_TEXTS[state.announceKey]?.th;
-    // 🔒 Visual only — แสดง banner + flash
-    tvChimeAndMessage(text);
+    if(text) tvChimeAndMessage(text);
   }
 
   lastCurrent = state.queue.current;
@@ -1072,7 +1010,7 @@ function init(){
     const el = document.documentElement;
     if(el.requestFullscreen) el.requestFullscreen().catch(()=>{});
     if('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(()=>{});
-    // 🔒 TV silent — ไม่เล่นเสียง
+    playChime();
     lastCallSeq = state.callSeq || 0;
     lastAnnounceSeq = state.announceSeq || 0;
   };
@@ -1081,5 +1019,3 @@ document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
-
-
