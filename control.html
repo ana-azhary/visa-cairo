@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="cyan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Noor Queue — Control v11</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --panel:#0c1424;
+  --primary-rgb:0,229,255; --primary:rgb(var(--primary-rgb)); --primary-dim:#0891b2;
+  --accent-rgb:168,85,247; --accent:rgb(var(--accent-rgb));
+  --gold:#ffd700; --red:#ef4444; --green:#10b981;
+  --text:#e2f4ff; --muted:#7b96b0;
+  --border:rgba(var(--primary-rgb),.25); --border-hot:rgba(var(--primary-rgb),.6);
+  --shadow:0 0 30px rgba(var(--primary-rgb),.15);
+  --tabbar-h:56px; --safe-bottom:env(safe-area-inset-bottom,0px); --safe-top:env(safe-area-inset-top,0px);
+}
+[data-theme="red"]{--primary-rgb:255,45,45;--primary-dim:#b91c1c;--accent-rgb:255,107,107;}
+[data-theme="blue"]{--primary-rgb:59,130,246;--primary-dim:#1d4ed8;--accent-rgb:96,165,250;}
+[data-theme="brown"]{--primary-rgb:161,98,7;--primary-dim:#78350f;--accent-rgb:217,119,6;}
+[data-theme="green"]{--primary-rgb:34,197,94;--primary-dim:#15803d;--accent-rgb:74,222,128;}
+[data-theme="pink"]{--primary-rgb:236,72,153;--primary-dim:#be185d;--accent-rgb:244,114,182;}
+[data-theme="yellow"]{--primary-rgb:234,179,8;--primary-dim:#a16207;--accent-rgb:250,204,21;}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font-family:'Rajdhani','Tajawal',sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;position:fixed;inset:0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+input,select{font-family:inherit;color:var(--text);font-size:16px}
+svg{display:block}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;width:100%;
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(var(--primary-rgb),.08),transparent 60%),
+    radial-gradient(900px 500px at 110% 110%,rgba(var(--accent-rgb),.08),transparent 60%),var(--bg)}
+.app::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(var(--primary-rgb),.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--primary-rgb),.04) 1px,transparent 1px);
+  background-size:40px 40px;animation:gridMove 25s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:40px 40px}}
+.app::after{content:'';position:fixed;pointer-events:none;z-index:0;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--primary-rgb),.14),transparent 70%);
+  top:-200px;right:-200px;filter:blur(70px);animation:floatOrb 18s ease-in-out infinite}
+@keyframes floatOrb{0%,100%{transform:translate(0,0)}33%{transform:translate(-120px,120px)}66%{transform:translate(80px,-60px)}}
+.app .orb-bl{position:fixed;pointer-events:none;z-index:0;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--accent-rgb),.12),transparent 70%);
+  bottom:-200px;left:-200px;filter:blur(70px);animation:floatOrb2 22s ease-in-out infinite}
+@keyframes floatOrb2{0%,100%{transform:translate(0,0)}50%{transform:translate(150px,-80px)}}
+
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 14px;
+  padding-top:max(10px,var(--safe-top));
+  background:linear-gradient(180deg,rgba(12,20,36,.95),rgba(12,20,36,.6));
+  border-bottom:1px solid var(--border);backdrop-filter:blur(12px);
+  z-index:5;flex-shrink:0;position:relative}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:1px}
+
+.brand-logo{position:relative;width:34px;height:34px;border-radius:50%;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.brand-logo svg{width:22px;height:22px;color:var(--primary);
+  filter:drop-shadow(0 0 8px var(--primary));position:relative;z-index:2;
+  animation:brandGlow 3s ease-in-out infinite}
+.brand-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--primary);position:relative;z-index:2;
+  box-shadow:0 0 15px rgba(var(--primary-rgb),.5);display:none}
+.brand-logo.has-image img{display:block}
+.brand-logo.has-image svg{display:none}
+
+.brand-logo .logo-ring{position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid transparent;border-top-color:var(--primary);
+  border-right-color:var(--accent);animation:ringRotate 3s linear infinite;
+  pointer-events:none;z-index:1;
+  filter:drop-shadow(0 0 4px var(--primary))}
+.brand-logo .logo-orbit{position:absolute;inset:-4px;border-radius:50%;
+  pointer-events:none;z-index:1;animation:ringRotate 5s linear infinite}
+.brand-logo .logo-orbit::after{content:'';position:absolute;top:-2px;left:50%;
+  width:4px;height:4px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 6px var(--accent),0 0 12px var(--accent);transform:translateX(-50%)}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+@keyframes brandGlow{0%,100%{filter:drop-shadow(0 0 8px var(--primary))}
+  50%{filter:drop-shadow(0 0 15px var(--primary)) drop-shadow(0 0 25px var(--primary))}}
+
+.brand .name{font-size:14px;
+  background:linear-gradient(90deg,var(--primary),var(--accent),var(--primary));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleShine 4s linear infinite}
+@keyframes titleShine{to{background-position:200% center}}
+.spacer{flex:1;min-width:0}
+.conn-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);
+  box-shadow:none;transition:.3s;flex-shrink:0}
+.conn-dot.on{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.conn-text{font-size:10px;color:var(--muted);letter-spacing:1px}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;background:rgba(var(--primary-rgb),.08);
+  border:1px solid var(--border);transition:.2s;flex-shrink:0}
+.icon-btn:active{transform:scale(.94);background:rgba(var(--primary-rgb),.18)}
+.icon-btn svg{width:18px;height:18px;color:var(--primary)}
+.sound-wave{display:flex;gap:2px;align-items:center;height:18px;opacity:0;
+  transition:opacity .3s;flex-shrink:0;padding:0 4px}
+.sound-wave.active{opacity:1}
+.sound-wave span{width:3px;height:4px;background:var(--primary);border-radius:2px;
+  box-shadow:0 0 6px var(--primary);transition:height .2s}
+.sound-wave.active span{animation:wave .5s ease-in-out infinite}
+.sound-wave.active span:nth-child(2){animation-delay:.1s}
+.sound-wave.active span:nth-child(3){animation-delay:.2s}
+.sound-wave.active span:nth-child(4){animation-delay:.3s}
+.sound-wave.active span:nth-child(5){animation-delay:.4s}
+@keyframes wave{0%,100%{height:4px}50%{height:16px}}
+
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;gap:14px;
+  padding:14px;overflow:hidden;position:relative;z-index:1}
+.main{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;min-height:0;padding-right:4px;padding-bottom:4px}
+.side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;min-height:0;padding-right:4px}
+
+.card{background:linear-gradient(160deg,rgba(12,20,36,.9),rgba(8,14,26,.85));
+  border:1px solid var(--border);border-radius:16px;padding:14px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;flex-shrink:0;
+  animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.15s}
+.card:nth-child(4){animation-delay:.2s}
+.card:nth-child(5){animation-delay:.25s}
+.card:nth-child(6){animation-delay:.3s}
+.card:nth-child(7){animation-delay:.35s}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:.6}
+.card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+  background:radial-gradient(circle at top right,rgba(var(--primary-rgb),.15),transparent 70%);
+  pointer-events:none}
+.card-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-bottom:12px;
+  position:relative;z-index:1}
+.card-title svg{width:14px;height:14px;flex-shrink:0}
+
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:radial-gradient(400px 200px at 20% 50%,rgba(var(--primary-rgb),.15),transparent 70%),
+    linear-gradient(160deg,rgba(12,20,36,.95),rgba(8,14,26,.9));
+  border:1px solid var(--border-hot);border-radius:20px;padding:20px 22px;
+  position:relative;overflow:hidden;flex-shrink:0;
+  animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,
+    rgba(var(--primary-rgb),.03) 3px,rgba(var(--primary-rgb),.03) 4px)}
+.hero::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.15),transparent);
+  animation:scanHero 4s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes scanHero{0%,100%{left:-100%}50%{left:100%}}
+.hero-left{display:flex;flex-direction:column;gap:4px;z-index:1;min-width:0}
+.hero-label{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.hero-number{font-family:'Orbitron',sans-serif;font-weight:900;font-size:76px;line-height:1;
+  background:linear-gradient(180deg,#fff,var(--primary) 70%,var(--primary-dim));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(var(--primary-rgb),.6));letter-spacing:2px;
+  position:relative;z-index:3}
+.hero-number.idle{opacity:.35;filter:none}
+.hero-number.pop{animation:digitPop .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes digitPop{
+  0%{transform:scale(.5) rotateX(90deg);opacity:0;
+    filter:blur(30px) drop-shadow(0 0 30px rgba(var(--primary-rgb),.6));}
+  30%{transform:scale(1.3) rotateX(-15deg);opacity:1;
+    filter:blur(0) drop-shadow(0 0 80px var(--primary)) drop-shadow(0 0 150px var(--primary));}
+  60%{transform:scale(.95) rotateX(5deg);
+    filter:drop-shadow(0 0 50px var(--primary));}
+  100%{transform:scale(1) rotateX(0);
+    filter:drop-shadow(0 0 30px rgba(var(--primary-rgb),.6));}}
+.hero-status{font-size:13px;color:var(--primary);letter-spacing:1px}
+.hero-right{display:flex;flex-direction:column;gap:8px;z-index:1;flex-shrink:0}
+.mini-row{display:flex;gap:6px;flex-wrap:wrap}
+.mini-chip{display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 10px;border-radius:10px;background:rgba(var(--primary-rgb),.06);
+  border:1px solid var(--border);min-width:64px;transition:.2s}
+.mini-chip:hover{background:rgba(var(--primary-rgb),.12);transform:translateY(-2px)}
+.mini-chip .k{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.mini-chip .v{font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px;color:var(--primary)}
+.mini-chip.prev-chip{min-width:110px}
+.prev-row{display:flex;gap:4px;font-family:'Orbitron',sans-serif;font-weight:700;
+  font-size:12px;color:var(--primary)}
+.prev-row .p{opacity:.6}
+.prev-row .p:last-child{opacity:1;text-shadow:0 0 8px var(--primary)}
+
+.quick-section{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}
+.quick-label{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.quick-label svg{width:12px;height:12px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick-btn{position:relative;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:4px;padding:14px 4px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.18),rgba(var(--primary-rgb),.12));
+  border:1px solid rgba(var(--accent-rgb),.4);transition:.2s;overflow:hidden;min-height:74px}
+.quick-btn::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(var(--accent-rgb),.3),transparent 70%);
+  opacity:0;transition:opacity .3s}
+.quick-btn:hover::before{opacity:1}
+.quick-btn:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(var(--accent-rgb),.3)}
+.quick-btn:active{transform:scale(.95)}
+.quick-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;
+  border-color:rgba(var(--accent-rgb),.2)}
+.quick-btn .qn{font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;
+  color:var(--accent);text-shadow:0 0 15px rgba(var(--accent-rgb),.6);
+  line-height:1;position:relative;z-index:1}
+.quick-btn .ql{font-size:9px;font-weight:600;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;position:relative;z-index:1}
+.quick-btn.running .qn{animation:quickPulse .6s ease-in-out infinite}
+.quick-btn.running{background:linear-gradient(135deg,rgba(var(--accent-rgb),.4),rgba(var(--primary-rgb),.3));
+  border-color:var(--accent);box-shadow:0 0 25px rgba(var(--accent-rgb),.6);opacity:1}
+@keyframes quickPulse{0%,100%{transform:scale(1);text-shadow:0 0 15px rgba(var(--accent-rgb),.6)}
+  50%{transform:scale(1.15);text-shadow:0 0 25px var(--accent),0 0 40px var(--accent)}}
+
+.quick-progress{display:none;align-items:center;gap:8px;margin-top:10px;
+  padding:8px 12px;border-radius:10px;
+  background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.3);
+  font-size:11px;color:var(--accent)}
+.quick-progress.active{display:flex}
+.quick-progress-bar{flex:1;height:4px;background:rgba(var(--accent-rgb),.2);
+  border-radius:2px;overflow:hidden;position:relative}
+.quick-progress-fill{position:absolute;left:0;top:0;bottom:0;
+  background:linear-gradient(90deg,var(--accent),var(--primary));
+  transition:width .4s ease;border-radius:2px;box-shadow:0 0 10px var(--accent)}
+.quick-progress-text{font-family:'Orbitron',sans-serif;font-weight:700;
+  white-space:nowrap;font-size:11px}
+
+.announce-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.announce-btn{display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:16px 8px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(var(--primary-rgb),.14),rgba(var(--accent-rgb),.08));
+  border:1px solid var(--border);font-size:11px;font-weight:600;letter-spacing:.5px;
+  transition:.15s;position:relative;overflow:hidden;min-height:82px;justify-content:center}
+.announce-btn::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(var(--primary-rgb),.25),transparent 70%);
+  opacity:0;transition:opacity .3s}
+.announce-btn:hover::before{opacity:1}
+.announce-btn:hover{background:linear-gradient(135deg,rgba(var(--primary-rgb),.22),rgba(var(--accent-rgb),.15));
+  border-color:var(--border-hot);transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(var(--primary-rgb),.25)}
+.announce-btn:active{transform:scale(.96)}
+.announce-btn svg{width:24px;height:24px;color:var(--primary);position:relative;z-index:1}
+.announce-btn span{position:relative;z-index:1;text-align:center;line-height:1.3}
+
+.control-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ctrl-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;
+  border-radius:12px;background:rgba(var(--primary-rgb),.06);border:1px solid var(--border);
+  font-weight:600;font-size:11px;letter-spacing:.5px;transition:.15s;position:relative;
+  min-height:64px;justify-content:center;overflow:hidden}
+.ctrl-btn::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(var(--primary-rgb),.15) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .6s}
+.ctrl-btn:hover::before{transform:translateX(100%)}
+.ctrl-btn svg{width:20px;height:20px;color:var(--primary);position:relative;z-index:1}
+.ctrl-btn span{position:relative;z-index:1}
+.ctrl-btn:active{transform:scale(.95);background:rgba(var(--primary-rgb),.18)}
+.ctrl-btn.big{grid-column:span 2;flex-direction:row;justify-content:center;padding:16px;
+  background:linear-gradient(135deg,rgba(var(--primary-rgb),.25),rgba(var(--accent-rgb),.2));
+  border-color:var(--border-hot);font-size:13px;letter-spacing:1px}
+.ctrl-btn.big svg{width:24px;height:24px}
+.ctrl-btn.danger{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08)}
+.ctrl-btn.danger svg{color:var(--red)}
+
+.auto-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.auto-row label{flex:1;color:var(--muted);min-width:0}
+.auto-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:10px 0}
+.unit{color:var(--muted);font-size:11px;width:60px;flex-shrink:0;text-align:left}
+.num-input{display:flex;align-items:center;gap:2px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;
+  padding:2px;overflow:hidden}
+.num-input input[type="number"]{background:transparent;border:none;width:52px;
+  text-align:center;padding:6px 2px;font-family:'Orbitron',sans-serif;font-weight:600;
+  font-size:13px;outline:none;color:var(--text);-moz-appearance:textfield}
+.num-input input[type="number"]::-webkit-outer-spin-button,
+.num-input input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num-btn{width:28px;height:28px;border-radius:6px;
+  background:rgba(var(--primary-rgb),.1);border:1px solid var(--border);
+  color:var(--primary);font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0;
+  padding:0;line-height:1;user-select:none}
+.num-btn:hover{background:rgba(var(--primary-rgb),.25);box-shadow:0 0 12px rgba(var(--primary-rgb),.4)}
+.num-btn:active{transform:scale(.9);background:rgba(var(--primary-rgb),.35)}
+
+.toggle{position:relative;width:46px;height:26px;border-radius:13px;
+  background:rgba(255,255,255,.1);border:1px solid var(--border);transition:.2s;
+  flex-shrink:0;cursor:pointer}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;
+  border-radius:50%;background:var(--muted);transition:.2s}
+.toggle.on{background:rgba(var(--primary-rgb),.25);border-color:var(--primary);
+  box-shadow:0 0 15px rgba(var(--primary-rgb),.4)}
+.toggle.on::after{left:22px;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+
+.auto-status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;
+  background:rgba(var(--primary-rgb),.06);font-size:11px;margin-top:6px}
+.auto-status.active{background:rgba(var(--primary-rgb),.15);
+  border:1px solid rgba(var(--primary-rgb),.4);
+  box-shadow:0 0 15px rgba(var(--primary-rgb),.2)}
+.auto-hint{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+.prayer-list{display:flex;flex-direction:column;gap:3px}
+.prayer-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;
+  transition:.2s;font-size:12px}
+.prayer-item.next{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);
+  animation:prayerPulse 2s ease-in-out infinite}
+@keyframes prayerPulse{0%,100%{box-shadow:0 0 0 rgba(255,215,0,0)}50%{box-shadow:0 0 15px rgba(255,215,0,.3)}}
+.prayer-item svg{width:14px;height:14px;color:var(--muted);flex-shrink:0}
+.prayer-item.next svg{color:var(--gold)}
+.prayer-item .pname{flex:1;font-weight:600}
+.prayer-item .ptime{font-family:'Orbitron',sans-serif;font-weight:600;font-size:12px;color:var(--primary)}
+.prayer-item.next .ptime{color:var(--gold)}
+.prayer-next-box{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,215,0,.04));
+  border:1px solid rgba(255,215,0,.3);margin-bottom:10px;
+  position:relative;overflow:hidden}
+.prayer-next-box::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,.2),transparent);
+  animation:scanHero 5s ease-in-out infinite}
+.prayer-next-box svg{width:24px;height:24px;color:var(--gold);flex-shrink:0;
+  position:relative;z-index:1}
+.prayer-next-box .info{flex:1;min-width:0;position:relative;z-index:1}
+.prayer-next-box .lbl{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.prayer-next-box .nm{font-size:16px;font-weight:700;color:var(--gold);font-family:'Tajawal',sans-serif}
+.prayer-next-box .cd{font-family:'Orbitron',sans-serif;font-size:12px;color:var(--primary);margin-top:2px}
+.prayer-reminder-box{margin-top:12px;padding:10px;border-radius:10px;
+  background:rgba(var(--primary-rgb),.05);border:1px solid var(--border)}
+
+.setting-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;min-height:36px}
+.setting-row label{flex:1;color:var(--muted);min-width:0}
+.setting-row input[type=text],.setting-row select{padding:7px 9px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);font-size:13px;
+  max-width:150px;width:100%}
+.setting-row input[type=text]:focus,.setting-row select:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
+.setting-row input[type=range]{width:90px;flex-shrink:0;accent-color:var(--primary)}
+
+.theme-picker{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.theme-swatch{width:26px;height:26px;border-radius:50%;background:var(--sw);
+  border:2px solid transparent;box-shadow:0 0 10px var(--sw);
+  transition:.2s;padding:0;min-width:0;flex-shrink:0;cursor:pointer}
+.theme-swatch:hover{transform:scale(1.15)}
+.theme-swatch.active{border-color:#fff;transform:scale(1.2);
+  box-shadow:0 0 20px var(--sw),0 0 30px var(--sw)}
+
+.logo-settings{display:flex;align-items:center;gap:14px;padding:12px;
+  border-radius:12px;background:rgba(var(--primary-rgb),.05);
+  border:1px solid var(--border);margin-bottom:10px}
+.logo-preview{position:relative;width:72px;height:72px;border-radius:50%;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-preview svg{width:44px;height:44px;color:var(--primary);
+  filter:drop-shadow(0 0 8px var(--primary));position:relative;z-index:2}
+.logo-preview img{width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--primary);position:relative;z-index:2;
+  box-shadow:0 0 20px rgba(var(--primary-rgb),.5);display:none}
+.logo-preview.has-image img{display:block}
+.logo-preview.has-image svg{display:none}
+.logo-preview .logo-ring{position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--primary);
+  border-right-color:var(--accent);animation:ringRotate 3s linear infinite;
+  pointer-events:none;z-index:1}
+.logo-preview .logo-ring::after{content:'';position:absolute;inset:6px;border-radius:50%;
+  border:1px dashed rgba(var(--primary-rgb),.4);
+  animation:ringRotate 8s linear infinite reverse}
+.logo-preview .logo-orbit{position:absolute;inset:-6px;border-radius:50%;
+  pointer-events:none;z-index:1;animation:ringRotate 5s linear infinite}
+.logo-preview .logo-orbit::after{content:'';position:absolute;top:-3px;left:50%;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 8px var(--accent),0 0 16px var(--accent);transform:translateX(-50%)}
+.logo-actions{flex:1;display:flex;flex-direction:column;gap:6px}
+.logo-actions .lbl{font-size:11px;color:var(--muted);margin-bottom:2px}
+.logo-btn{padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;
+  background:rgba(var(--primary-rgb),.1);border:1px solid var(--border);
+  color:var(--primary);transition:.15s;cursor:pointer}
+.logo-btn:hover{background:rgba(var(--primary-rgb),.2);border-color:var(--border-hot)}
+.logo-btn.danger{color:var(--red);border-color:rgba(239,68,68,.3);
+  background:rgba(239,68,68,.08)}
+.logo-btn.danger:hover{background:rgba(239,68,68,.18)}
+
+.history-list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.history-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:6px;
+  background:rgba(var(--primary-rgb),.04);font-size:11px;cursor:pointer;
+  transition:background .15s,transform .1s;-webkit-user-select:none;user-select:none}
+.history-item:hover{background:rgba(var(--primary-rgb),.12)}
+.history-item:active{transform:scale(.98);background:rgba(var(--primary-rgb),.22)}
+.history-item .hn{font-family:'Orbitron',sans-serif;font-weight:700;color:var(--primary);
+  width:44px;flex-shrink:0}
+.history-item .hist-label{flex:1;color:var(--text)}
+.history-item .ht{color:var(--muted);font-family:'Orbitron',sans-serif;font-size:10px;flex-shrink:0}
+.history-item .hist-play{color:var(--primary);margin-left:6px;opacity:.7;
+  transition:opacity .15s;flex-shrink:0}
+
+/* ============ SIGNATURE v9 — อยู่ในกรอบ, ไม่ทับ, ไม่เด่น ============ */
+.signature{
+  position:relative;
+  margin:16px 0 8px;
+  padding:14px 18px;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(var(--primary-rgb),.05),rgba(var(--accent-rgb),.03));
+  border:1px solid var(--border);
+  box-shadow:0 0 15px rgba(var(--primary-rgb),.08);
+  overflow:hidden;
+  flex-shrink:0;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:0;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  line-height:1;
+  font-weight:600;
+  white-space:nowrap;
+  text-align:center;
+}
+.signature::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.12),transparent);
+  animation:scanHero 5s ease-in-out infinite;pointer-events:none}
+.signature .sig-pre{color:var(--muted);font-weight:400;font-size:10px;
+  letter-spacing:1px;opacity:.75;position:relative;z-index:1;margin-right:2px}
+.signature .sig-rest{color:var(--muted);position:relative;z-index:1;
+  font-weight:500;letter-spacing:1.5px}
+.signature .sig-cap{color:var(--primary);font-weight:900;font-size:12px;
+  text-shadow:0 0 5px rgba(var(--primary-rgb),.45);
+  letter-spacing:1.5px;position:relative;z-index:1}
+
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;
+  justify-content:center;background:rgba(2,4,10,.85);backdrop-filter:blur(8px);padding:20px}
+.modal.show{display:flex}
+.modal-card{background:linear-gradient(160deg,rgba(12,20,36,.95),rgba(8,14,26,.9));
+  border:1px solid var(--border-hot);border-radius:20px;padding:24px;
+  max-width:400px;width:100%;text-align:center;
+  box-shadow:0 0 60px rgba(var(--primary-rgb),.3);
+  animation:cardIn .3s ease backwards}
+.modal-card h3{font-family:'Orbitron',sans-serif;font-size:16px;color:var(--primary);
+  margin-bottom:14px;letter-spacing:2px}
+.modal-card img{width:240px;height:240px;margin:0 auto 14px;border-radius:12px;
+  background:#fff;padding:8px;max-width:100%}
+.modal-card p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:6px}
+.modal-card .url{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--primary);
+  word-break:break-all;margin:10px 0;padding:8px;background:rgba(0,0,0,.4);border-radius:8px}
+.modal-card button{margin-top:14px;padding:10px 24px;border-radius:99px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));color:#02040a;
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px}
+
+.toast{position:fixed;bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 20px);
+  left:50%;transform:translateX(-50%) translateY(100px);
+  padding:10px 20px;border-radius:12px;background:rgba(10,20,40,.95);
+  border:1px solid var(--border-hot);color:var(--primary);font-weight:600;
+  font-size:13px;letter-spacing:1px;z-index:100;transition:.3s;
+  box-shadow:0 0 30px rgba(var(--primary-rgb),.3);backdrop-filter:blur(12px);
+  pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.flash-overlay{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(circle at center,rgba(var(--primary-rgb),.4),transparent 70%);
+  opacity:0;z-index:90}
+.flash-overlay.flash{animation:flashScreen .7s ease}
+@keyframes flashScreen{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+.mobile-tab{display:none}
+.side-close{display:none}
+
+@media (max-width:900px){
+  .body{grid-template-columns:1fr;grid-template-rows:1fr;padding:10px;gap:10px}
+  .main{padding-bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 16px);padding-right:0}
+  .side{display:none}
+  .side.mobile-show{display:flex;position:fixed;top:0;left:0;right:0;
+    bottom:calc(var(--tabbar-h) + var(--safe-bottom));z-index:20;
+    background:var(--bg);padding:12px;padding-top:max(12px,var(--safe-top));
+    padding-bottom:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;gap:12px}
+  .side-close{display:flex;align-items:center;gap:8px;padding:10px 14px;
+    border-radius:12px;background:rgba(var(--primary-rgb),.1);
+    border:1px solid var(--border-hot);color:var(--primary);font-weight:600;
+    font-size:13px;letter-spacing:1px;position:sticky;top:0;z-index:5;
+    margin-bottom:4px;backdrop-filter:blur(8px)}
+  .side-close svg{width:16px;height:16px}
+  .side-close:active{transform:scale(.97)}
+  .mobile-tab{display:flex;position:fixed;bottom:0;left:0;right:0;
+    height:calc(var(--tabbar-h) + var(--safe-bottom));
+    padding-bottom:var(--safe-bottom);background:rgba(12,20,36,.98);
+    border-top:1px solid var(--border);z-index:30;backdrop-filter:blur(12px)}
+  .mobile-tab button{flex:1;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;font-size:10px;color:var(--muted);
+    letter-spacing:1px;font-weight:600;transition:.2s}
+  .mobile-tab button.active{color:var(--primary);
+    background:rgba(var(--primary-rgb),.06)}
+  .mobile-tab button svg{width:20px;height:20px}
+  .hero{flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+  .hero-number{font-size:56px}
+  .hero-right{width:100%}
+  .mini-row{width:100%}
+  .mini-chip{flex:1;min-width:0}
+  .mini-chip.prev-chip{min-width:0;flex:1.5}
+  .control-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .ctrl-btn.big{grid-column:span 2}
+  .ctrl-btn{padding:14px 8px;font-size:12px;min-height:72px}
+  .ctrl-btn svg{width:22px;height:22px}
+  .quick-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .quick-btn{padding:12px 4px;min-height:64px}
+  .quick-btn .qn{font-size:22px}
+  .announce-btn{min-height:70px;padding:12px 6px;font-size:11px}
+  .announce-btn svg{width:20px;height:20px}
+  .brand .name{font-size:12px}
+  .brand-logo{width:30px;height:30px}
+  .brand-logo svg{width:20px;height:20px}
+  .conn-text{display:none}
+  .topbar{padding:10px 12px;padding-top:max(10px,var(--safe-top));gap:6px}
+  .sound-wave{padding:0 2px}
+  .signature{font-size:10px;padding:12px 14px;letter-spacing:1px}
+  .signature .sig-cap{font-size:11px;letter-spacing:1px}
+  .signature .sig-pre{font-size:9px}
+}
+
+@media (max-width:900px) and (orientation:landscape){
+  .topbar{padding:6px 12px;padding-top:max(6px,var(--safe-top))}
+  .body{padding:8px;gap:8px}
+  .hero{padding:12px 16px;gap:10px}
+  .hero-number{font-size:44px}
+  .ctrl-btn{min-height:52px;padding:8px 6px;font-size:11px}
+  .ctrl-btn svg{width:18px;height:18px}
+  .ctrl-btn.big{padding:12px}
+  .quick-btn{min-height:52px;padding:8px 4px}
+  .quick-btn .qn{font-size:18px}
+  .quick-btn .ql{font-size:8px}
+  .announce-btn{min-height:56px;padding:10px 6px;font-size:10px}
+  .card{padding:10px}
+  .card-title{font-size:10px;margin-bottom:8px}
+  .main{padding-bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 8px)}
+  .app::after{width:350px;height:350px;top:-140px;right:-140px}
+  .app .orb-bl{width:280px;height:280px;bottom:-140px;left:-140px}
+  .signature{padding:10px 14px;font-size:10px;margin:10px 0 6px}
+}
+
+@media (max-width:380px){
+  .hero-number{font-size:48px}
+  .ctrl-btn{font-size:11px;padding:12px 6px;min-height:64px}
+  .mini-chip{padding:5px 6px}
+  .mini-chip .v{font-size:13px}
+  .unit{width:50px;font-size:10px}
+  .quick-btn .qn{font-size:20px}
+  .quick-btn{padding:10px 4px}
+}
+@media (min-width:901px){.mobile-tab{display:none!important}.side-close{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="orb-bl"></div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandLogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 1.5-2.5 3-2.5 4.5 0 1 .5 1.5 1 2H6v10h12V9.5h-4.5c.5-.5 1-1 1-2C14.5 6 13.5 4.5 12 3z"/><path d="M12 3v2"/><rect x="9" y="13" width="6" height="6"/></svg>
+        <img id="brandLogoImg" alt="">
+        <div class="logo-ring"></div>
+        <div class="logo-orbit"></div>
+      </div>
+      <span class="name">NOOR QUEUE</span>
+    </div>
+    <div class="conn-dot" id="connDot"></div>
+    <span class="conn-text" id="connText">OFFLINE</span>
+    <div class="sound-wave" id="soundWave"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btnQR" aria-label="QR">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+    </button>
+    <button class="icon-btn" id="btnTV" aria-label="TV">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+    </button>
+  </div>
+
+  <div class="body">
+    <div class="main">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-label">คิวปัจจุบัน · CURRENT</div>
+          <div class="hero-number idle" id="heroNumber">— — —</div>
+          <div class="hero-status" id="heroStatus">ยังไม่มีการเรียกคิว</div>
+        </div>
+        <div class="hero-right">
+          <div class="mini-row">
+            <div class="mini-chip prev-chip">
+              <span class="k">ก่อนหน้า</span>
+              <div class="prev-row" id="miniPrevRow"><span class="p">—</span></div>
+            </div>
+            <div class="mini-chip"><span class="k">ถัดไป</span><span class="v" id="miniNext">—</span></div>
+            <div class="mini-chip"><span class="k">เรียกแล้ว</span><span class="v" id="miniCount">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 5v14" stroke-dasharray="2 2"/></svg>
+          การควบคุมคิว
+        </div>
+        <div class="control-grid">
+          <button class="ctrl-btn big" id="btnNext">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>เรียกคิวถัดไป</span>
+          </button>
+          <button class="ctrl-btn" id="btnRecall">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+            <span>เรียกซ้ำ</span>
+          </button>
+          <button class="ctrl-btn" id="btnSkip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            <span>ข้ามคิว</span>
+          </button>
+          <button class="ctrl-btn" id="btnVip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            <span>คิวพิเศษ</span>
+          </button>
+          <button class="ctrl-btn danger" id="btnReset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>รีเซ็ต</span>
+          </button>
+          <button class="ctrl-btn" id="btnTestSound">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+            <span>ทดสอบเสียง</span>
+          </button>
+          <button class="ctrl-btn" id="btnMute">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="muteIcon"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/></svg>
+            <span>ปิดเสียง</span>
+          </button>
+        </div>
+
+        <div class="quick-section">
+          <div class="quick-label">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Quick Actions · เรียกหลายคิวพร้อมกัน
+          </div>
+          <div class="quick-grid">
+            <button class="quick-btn" data-count="1">
+              <span class="qn">1</span><span class="ql">คิว</span>
+            </button>
+            <button class="quick-btn" data-count="2">
+              <span class="qn">2</span><span class="ql">คิว</span>
+            </button>
+            <button class="quick-btn" data-count="3">
+              <span class="qn">3</span><span class="ql">คิว</span>
+            </button>
+            <button class="quick-btn" data-count="5">
+              <span class="qn">5</span><span class="ql">คิว</span>
+            </button>
+          </div>
+          <div class="quick-progress" id="quickProgress">
+            <span class="quick-progress-text" id="quickProgressText">0/0</span>
+            <div class="quick-progress-bar">
+              <div class="quick-progress-fill" id="quickProgressFill" style="width:0%"></div>
+            </div>
+            <span class="quick-progress-text" id="quickProgressNum">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          ประกาศ · Announcements
+        </div>
+        <div class="announce-grid">
+          <button class="announce-btn" id="btnThankYou">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>ขอบคุณที่ใช้บริการ</span>
+          </button>
+          <button class="announce-btn" id="btnPrepare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>กรุณาเตรียมเงิน</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          เรียกคิวอัตโนมัติ
+        </div>
+        <div class="auto-row">
+          <label>เปิดใช้งาน</label>
+          <div class="toggle" id="toggleAuto"></div>
+        </div>
+        <div class="auto-divider"></div>
+        <div class="auto-row">
+          <label>เรียกทุกๆ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpInterval" min="5" max="3600" value="60" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">วินาที</span>
+        </div>
+        <div class="auto-row">
+          <label>ครั้งละ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpCount" min="1" max="50" value="1" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">คิว (≤50)</span>
+        </div>
+        <div class="auto-row">
+          <label>จำนวนรอบ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpRounds" min="0" max="999" value="0" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">รอบ (0=∞)</span>
+        </div>
+        <div class="auto-divider"></div>
+        <div class="auto-row">
+          <label>เรียกซ้ำ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpRepeat" min="1" max="5" value="1" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">รอบ (≤5)</span>
+        </div>
+        <div class="auto-row">
+          <label>เว้นระหว่างคิว</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpSeqDelay" min="1" max="60" value="5" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">วินาที</span>
+        </div>
+        <div class="auto-row">
+          <label>เว้นระหว่างซ้ำ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpRepDelay" min="1" max="30" value="3" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">วินาที</span>
+        </div>
+        <div class="auto-row">
+          <label>Quick: เว้นหลังพูดจบ</label>
+          <div class="num-input">
+            <button type="button" class="num-btn dec">−</button>
+            <input type="number" id="inpQuickDelay" min="0" max="30" value="1" inputmode="numeric">
+            <button type="button" class="num-btn inc">+</button>
+          </div>
+          <span class="unit">วินาที</span>
+        </div>
+        <div class="auto-status" id="autoStatus">
+          <div class="conn-dot" style="width:6px;height:6px"></div>
+          <span id="autoStatusText">ปิดอยู่</span>
+        </div>
+        <div class="auto-hint">
+          💡 Quick Actions รอเสียงพูดจบก่อน แล้วเว้นตามวินาทีที่ตั้ง<br>
+          💡 ตั้ง 0 = เรียกคิวถัดไปทันทีหลังเสียงพูดจบ
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          ประวัติการเรียก
+          <span style="color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;font-size:10px;margin-left:auto">👆 กดเพื่อเล่นเสียง</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div style="color:var(--muted);font-size:11px;text-align:center;padding:10px">ยังไม่มีประวัติ</div>
+        </div>
+      </div>
+
+      <div class="signature">
+        <span class="sig-pre">by : </span><span class="sig-cap">B</span><span class="sig-rest">angca</span><span class="sig-cap">I</span><span class="sig-rest">ro</span><span class="sig-cap">T</span>
+      </div>
+    </div>
+
+    <div class="side" id="sidePanel">
+      <button class="side-close" id="sideCloseBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        กลับไปหน้าควบคุม
+      </button>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-1.5 1.5-2.5 3-2.5 4.5 0 1 .5 1.5 1 2H6v10h12V9.5h-4.5c.5-.5 1-1 1-2C14.5 6 13.5 4.5 12 3z"/><path d="M12 3v2"/><rect x="9" y="13" width="6" height="6"/></svg>
+          เวลาละหมาด · ไคโร
+        </div>
+        <div class="prayer-next-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M17.66 6.34l1.41-1.41"/></svg>
+          <div class="info">
+            <div class="lbl">ละหมาดถัดไป</div>
+            <div class="nm" id="prayerNextName">—</div>
+            <div class="cd" id="prayerNextCd">—</div>
+          </div>
+          <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;color:var(--gold);position:relative;z-index:1" id="prayerNextTime">—</div>
+        </div>
+        <div class="prayer-list" id="prayerList"></div>
+
+        <div class="prayer-reminder-box">
+          <div class="auto-row">
+            <label style="color:var(--gold);font-weight:600">🔔 เตือนก่อนละหมาด</label>
+            <div class="toggle" id="togglePrayerReminder"></div>
+          </div>
+          <div class="auto-row" style="margin-bottom:0">
+            <label>เตือนล่วงหน้า</label>
+            <div class="num-input">
+              <button type="button" class="num-btn dec">−</button>
+              <input type="number" id="inpPrayerReminder" min="1" max="60" value="20" inputmode="numeric">
+              <button type="button" class="num-btn inc">+</button>
+            </div>
+            <span class="unit">นาที</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          ตั้งค่า
+        </div>
+        <div class="setting-row">
+          <label>ธีมสี</label>
+          <div class="theme-picker" id="themePicker">
+            <button class="theme-swatch" data-theme="cyan" style="--sw:#00e5ff" aria-label="ฟ้า"></button>
+            <button class="theme-swatch" data-theme="red" style="--sw:#ff2d2d" aria-label="แดง"></button>
+            <button class="theme-swatch" data-theme="blue" style="--sw:#3b82f6" aria-label="น้ำเงิน"></button>
+            <button class="theme-swatch" data-theme="brown" style="--sw:#a16207" aria-label="น้ำตาล"></button>
+            <button class="theme-swatch" data-theme="green" style="--sw:#22c55e" aria-label="เขียว"></button>
+            <button class="theme-swatch" data-theme="pink" style="--sw:#ec4899" aria-label="ชมพู"></button>
+            <button class="theme-swatch" data-theme="yellow" style="--sw:#eab308" aria-label="เหลือง"></button>
+          </div>
+        </div>
+
+        <div class="logo-settings">
+          <div class="logo-preview" id="logoPreview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 1.5-2.5 3-2.5 4.5 0 1 .5 1.5 1 2H6v10h12V9.5h-4.5c.5-.5 1-1 1-2C14.5 6 13.5 4.5 12 3z"/><path d="M12 3v2"/><rect x="9" y="13" width="6" height="6"/></svg>
+            <img id="logoPreviewImg" alt="">
+            <div class="logo-ring"></div>
+            <div class="logo-orbit"></div>
+          </div>
+          <div class="logo-actions">
+            <div class="lbl">โลโก้หน่วยงาน (วงกลม)</div>
+            <button class="logo-btn" id="btnLogoUpload">📷 อัปโหลดรูป</button>
+            <button class="logo-btn danger" id="btnLogoReset">🗑️ รีเซ็ตเป็นค่าเริ่มต้น</button>
+          </div>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none">
+        </div>
+
+        <div class="setting-row"><label>ชื่อหน่วยงาน</label><input type="text" id="setName" value="Noor Queue"></div>
+        <div class="setting-row"><label>เลขคิวเริ่มต้น</label>
+          <input type="text" id="setStart" value="0" inputmode="numeric" style="max-width:80px"></div>
+        <div class="setting-row"><label>ภาษาเสียง</label><select id="setLang">
+          <option value="th">ไทย</option>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select></div>
+        <div class="setting-row"><label>เสียงเรียก</label><div class="toggle on" id="toggleVoice"></div></div>
+        <div class="setting-row"><label>เสียงกระดิ่ง</label><div class="toggle on" id="toggleChime"></div></div>
+        <div class="setting-row"><label>ระดับเสียง</label><input type="range" id="setVolume" min="0" max="100" value="80"></div>
+        <div class="setting-row"><label>คิวก่อนหน้า</label><select id="setShowPrev">
+          <option>3</option><option>4</option><option>5</option>
+        </select></div>
+        <div class="setting-row"><label>คิวถัดไป</label><select id="setShowNext">
+          <option>3</option><option>4</option><option>5</option>
+        </select></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+          การเชื่อมต่อ
+        </div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.7">
+          <p style="margin-bottom:6px">📡 <b style="color:var(--primary)">Remote</b>: เปิด server.js แล้วเปิดหน้านี้จากมือถือผ่าน QR</p>
+          <p style="margin-bottom:6px">📺 <b style="color:var(--primary)">TV</b>: กดปุ่ม TV ด้านบน → F11 (เสียงออกที่ Control)</p>
+          <p>🔗 <b style="color:var(--primary)">Sync</b>: BroadcastChannel + WebSocket</p>
+        </div>
+      </div>
+
+      <div class="signature">
+        <span class="sig-pre">by : </span><span class="sig-cap">B</span><span class="sig-rest">angca</span><span class="sig-cap">I</span><span class="sig-rest">ro</span><span class="sig-cap">T</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-tab">
+    <button class="active" data-tab="control">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      ควบคุม
+    </button>
+    <button data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      ตั้งค่า
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="qrModal">
+  <div class="modal-card">
+    <h3>📱 REMOTE CONTROL</h3>
+    <img id="qrImg" alt="QR">
+    <p>สแกน QR เพื่อควบคุมจากมือถือ</p>
+    <div class="url" id="qrUrl">—</div>
+    <p>ต้องเปิด server.js และเข้าถึงผ่าน Wi-Fi เดียวกัน</p>
+    <button onclick="document.getElementById('qrModal').classList.remove('show')">ปิด</button>
+  </div>
+</div>
+
+<div class="flash-overlay" id="flashOverlay"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const ICONS = {
+  fajr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7"/><path d="M4.22 10.22l1.42 1.42"/><path d="M1 18h2"/><path d="M21 18h2"/><path d="M18.36 11.64l1.42-1.42"/><path d="M23 22H1"/><path d="M8 6l4-4 4 4"/></svg>',
+  dhuhr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg>',
+  asr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 4v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M17.66 6.34l1.41-1.41"/><path d="M8 20h8"/></svg>',
+  maghrib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V2"/><path d="M4.22 10.22l1.42 1.42"/><path d="M1 18h2"/><path d="M21 18h2"/><path d="M18.36 11.64l1.42-1.42"/><path d="M23 22H1"/><path d="M8 6l4 4 4-4"/></svg>',
+  isha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+};
+
+const ANNOUNCE_TEXTS = {
+  thankyou: {
+    th: 'ขอขอบคุณที่ใช้บริการค่ะ',
+    ar: 'شكراً لاستخدامكم خدماتنا',
+    en: 'Thank you for using our service',
+  },
+  prepare: {
+    th: 'กรุณาเตรียมเงินของท่านไว้ให้พอดีด้วยค่ะ กรุณาดูแลสัมภาระส่วนตัวด้วยค่ะ',
+    ar: 'يرجى تجهيز نقودكم والانتباه إلى أغراضكم الشخصية',
+    en: 'Please prepare your money in advance and take care of your personal belongings',
+  },
+};
+
+const DEFAULT_STATE = {
+  settings:{
+    name:'Noor Queue', startNumber:0, theme:'cyan',
+    audioOwner:'control',
+    logoData:null,
+    autoCallEnabled:false, autoCallInterval:60, autoCallCount:1,
+    autoCallRounds:0, autoCallCurrentRound:0,
+    autoCallRepeat:1, autoCallSequenceDelay:5, autoCallRepeatDelay:3,
+    quickDelay:1,
+    prayerReminderEnabled:true, prayerReminderMinutes:20,
+    voiceEnabled:true, chimeEnabled:true, volume:0.8,
+    language:'th', showPrev:3, showNext:3, muted:false,
+  },
+  queue:{ current:-1, called:false, vip:false },
+  history:[],
+  callSeq:0,
+  callEventNum:-1,
+  announceSeq:0,
+  announceKey:null,
+};
+let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+let autoCallTimer = null;
+let batchId = 0;
+const sleepResolvers = new Map();
+let quickRunning = false;
+let quickBatchId = 0;
+
+const STORAGE_KEY = 'noor-queue-state-v11';
+const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue') : null;
+let ws = null, wsConnected = false;
+
+/* 🔒 AUDIO OWNERSHIP — Control = true, TV = false */
+function isAudioOwner(){
+  return true; // Control เป็นเจ้าของเสียงเสมอ
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) state = deepMerge(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+  }catch(e){}
+}
+function saveState(broadcast = true){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  if(broadcast){
+    if(channel) try{ channel.postMessage({type:'state', state}); }catch(e){}
+    if(ws && wsConnected) try{ ws.send(JSON.stringify({type:'state', state})); }catch(e){}
+  }
+}
+function deepMerge(target, src){
+  if(typeof src !== 'object' || src === null) return src;
+  const out = Array.isArray(target) ? [...target] : {...target};
+  for(const k of Object.keys(src)){
+    if(src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) && target[k]){
+      out[k] = deepMerge(target[k], src[k]);
+    } else { out[k] = src[k]; }
+  }
+  return out;
+}
+if(channel){
+  channel.onmessage = (e) => {
+    if(e.data && e.data.type === 'state'){
+      state = deepMerge(state, e.data.state);
+      applyTheme(state.settings.theme);
+      renderAll();
+      updateAutoCallFromState();
+    }
+  };
+}
+
+function connectWS(){
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const host = location.hostname || 'localhost';
+  try{
+    ws = new WebSocket(`${proto}://${host}:8765`);
+    ws.onopen = () => {
+      wsConnected = true; setConnStatus(true);
+      try{ ws.send(JSON.stringify({type:'state', state})); }catch(e){}
+    };
+    ws.onmessage = (e) => {
+      try{
+        const msg = JSON.parse(e.data);
+        if(msg.type === 'state'){
+          state = deepMerge(state, msg.state);
+          applyTheme(state.settings.theme);
+          renderAll();
+          updateAutoCallFromState();
+        }
+      }catch(err){}
+    };
+    ws.onclose = () => { wsConnected = false; setConnStatus(false); setTimeout(connectWS, 3000); };
+    ws.onerror = () => { wsConnected = false; setConnStatus(false); };
+  }catch(e){ setConnStatus(false); }
+}
+function setConnStatus(on){
+  const dot = document.getElementById('connDot');
+  const txt = document.getElementById('connText');
+  if(dot) dot.classList.toggle('on', on);
+  if(txt) txt.textContent = on ? 'REMOTE ONLINE' : 'OFFLINE';
+}
+function applyTheme(theme){ document.documentElement.setAttribute('data-theme', theme || 'cyan'); }
+
+/* PRAYER */
+const CAIRO = { lat:30.0444, lon:31.2357 };
+const PRAYER_CFG = { fajrAngle:19.5, ishaAngle:17.5, asrFactor:1 };
+const toRad = d => d * Math.PI / 180;
+const toDeg = r => r * 180 / Math.PI;
+function julianDay(date){
+  const y = date.getUTCFullYear(), m = date.getUTCMonth()+1, d = date.getUTCDate();
+  const h = date.getUTCHours() + date.getUTCMinutes()/60 + date.getUTCSeconds()/3600;
+  let Y = y, M = m; if(M <= 2){ Y = y-1; M = m+12; }
+  const A = Math.floor(Y/100), B = 2 - A + Math.floor(A/4);
+  return Math.floor(365.25*(Y+4716)) + Math.floor(30.6001*(M+1)) + d + h/24 + B - 1524.5;
+}
+function egyptTzOffset(date){
+  const y = date.getUTCFullYear();
+  const apr = new Date(Date.UTC(y, 3, 30)); while(apr.getUTCDay() !== 5) apr.setUTCDate(apr.getUTCDate()-1);
+  const oct = new Date(Date.UTC(y, 9, 31)); while(oct.getUTCDay() !== 4) oct.setUTCDate(oct.getUTCDate()-1);
+  const t = date.getTime();
+  return (t >= apr.getTime() && t < oct.getTime()) ? 3 : 2;
+}
+function computePrayerTimes(date = new Date()){
+  const jd = julianDay(date), d = jd - 2451545.0;
+  const g = toRad(357.529 + 0.98560028*d);
+  const q = 280.459 + 0.98564736*d;
+  const L = toRad(q + 1.915*Math.sin(g) + 0.020*Math.sin(2*g));
+  const e = toRad(23.439 - 0.00000036*d);
+  const RA = toDeg(Math.atan2(Math.cos(e)*Math.sin(L), Math.cos(L)))/15;
+  const decl = toDeg(Math.asin(Math.sin(e)*Math.sin(L)));
+  let EqT = q/15 - RA; if(EqT > 12) EqT -= 24; if(EqT < -12) EqT += 24;
+  const lat = CAIRO.lat, lon = CAIRO.lon, latR = toRad(lat), declR = toRad(decl);
+  const dhuhrUTC = 12 - lon/15 - EqT;
+  function hourAngle(altDeg){
+    const a = toRad(altDeg);
+    const cosH = (Math.sin(a) - Math.sin(latR)*Math.sin(declR)) / (Math.cos(latR)*Math.cos(declR));
+    if(cosH < -1 || cosH > 1) return null;
+    return toDeg(Math.acos(cosH))/15;
+  }
+  const Hrise = hourAngle(-0.833), Hfajr = hourAngle(-PRAYER_CFG.fajrAngle), Hisha = hourAngle(-PRAYER_CFG.ishaAngle);
+  const asrAlt = toDeg(Math.atan(1/(PRAYER_CFG.asrFactor + Math.tan(toRad(Math.abs(lat-decl))))));
+  const Hasr = hourAngle(asrAlt);
+  const tz = egyptTzOffset(date);
+  const norm = h => ((h%24)+24)%24;
+  return {
+    fajr: norm(dhuhrUTC - Hfajr + tz), dhuhr: norm(dhuhrUTC + tz),
+    asr: norm(dhuhrUTC + Hasr + tz), maghrib: norm(dhuhrUTC + Hrise + tz) + 1/60,
+    isha: norm(dhuhrUTC + Hisha + tz), tz,
+  };
+}
+function fmtHM(h){ const hh = Math.floor(h), mm = Math.floor((h-hh)*60);
+  return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'); }
+function getPrayerInfo(){
+  const now = new Date(), times = computePrayerTimes(now), tz = times.tz;
+  const nowEgypt = new Date(now.getTime() + tz*3600000);
+  const nowMin = nowEgypt.getUTCHours()*60 + nowEgypt.getUTCMinutes();
+  const order = [
+    { key:'fajr', name:'الفجر', nameTh:'ฟัจร์', icon:ICONS.fajr },
+    { key:'dhuhr', name:'الظهر', nameTh:'ซุฮ์ริ', icon:ICONS.dhuhr },
+    { key:'asr', name:'العصر', nameTh:'อัสร', icon:ICONS.asr },
+    { key:'maghrib', name:'المغرب', nameTh:'มัฆริบ', icon:ICONS.maghrib },
+    { key:'isha', name:'العشاء', nameTh:'อิชา', icon:ICONS.isha },
+  ];
+  const items = order.map(p => {
+    const h = times[p.key], mins = Math.round(h*60);
+    return {...p, hours:h, mins, timeStr:fmtHM(h)};
+  });
+  let nextIdx = items.findIndex(p => p.mins > nowMin);
+  let nextPrayer = null, countdownMin = 0;
+  if(nextIdx >= 0){ nextPrayer = items[nextIdx]; countdownMin = nextPrayer.mins - nowMin; }
+  else {
+    const tomorrow = new Date(now.getTime()+24*3600000);
+    const t2 = computePrayerTimes(tomorrow);
+    nextPrayer = {...items[0], hours:t2.fajr, mins:Math.round(t2.fajr*60), timeStr:fmtHM(t2.fajr)};
+    countdownMin = (1440 - nowMin) + nextPrayer.mins;
+  }
+  return { items, nextPrayer, countdownMin };
+}
+function fmtCountdown(min){
+  if(min < 1) return 'ใกล้ถึงเวลา';
+  const h = Math.floor(min/60), m = min%60;
+  return h > 0 ? `ในอีก ${h} ชม. ${m} นาที` : `ในอีก ${m} นาที`;
+}
+
+let lastRemindedPrayerKey = null;
+function checkPrayerReminder(){
+  if(!state.settings.prayerReminderEnabled) return;
+  if(state.settings.muted) return;
+  const info = getPrayerInfo();
+  const minutesUntil = info.countdownMin;
+  const threshold = state.settings.prayerReminderMinutes;
+  const now = new Date();
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  const prayerKey = info.nextPrayer.key + '_' + dateKey;
+  if(minutesUntil > 0 && minutesUntil <= threshold && lastRemindedPrayerKey !== prayerKey){
+    lastRemindedPrayerKey = prayerKey;
+    triggerPrayerReminder(info.nextPrayer, minutesUntil);
+  }
+}
+function triggerPrayerReminder(prayer, minutes){
+  if(!isAudioOwner()) return;
+  ensureAudio();
+  const lang = state.settings.language;
+  let text;
+  if(lang === 'ar') text = `تنبيه: بعد ${minutes} دقيقة يحين وقت صلاة ${prayer.name}`;
+  else if(lang === 'en') text = `Reminder: in ${minutes} minutes, it's time for ${prayer.nameTh} prayer`;
+  else text = `เตือนความจำ ในอีก ${minutes} นาที จะถึงเวลาละหมาด${prayer.nameTh}`;
+  if(state.settings.chimeEnabled) playChime();
+  flashSoundWave(3500);
+  setTimeout(() => { speakMessage(text); }, 1200);
+  showToast(`🕌 เตือนละหมาด${prayer.nameTh} ในอีก ${minutes} นาที`);
+}
+
+/* AUDIO */
+let audioCtx = null;
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function flashSoundWave(duration = 2500){
+  const el = document.getElementById('soundWave'); if(!el) return;
+  el.classList.add('active');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('active'), duration);
+}
+function flashScreen(){
+  const el = document.getElementById('flashOverlay'); if(!el) return;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+function vibrate(pattern){
+  if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} }
+}
+function playChime(){
+  if(!isAudioOwner()) return; // 🔒 TV จะไม่เล่น
+  if(state.settings.muted) return;
+  const ctx = ensureAudio(); if(!ctx) return;
+  const vol = state.settings.volume, now = ctx.currentTime;
+  const notes = [{f:523.25,t:0},{f:659.25,t:0.12},{f:783.99,t:0.24},{f:1046.5,t:0.36}];
+  notes.forEach(n => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = n.f;
+    gain.gain.setValueAtTime(0, now+n.t);
+    gain.gain.linearRampToValueAtTime(0.25*vol, now+n.t+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now+n.t+1.4);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now+n.t); osc.stop(now+n.t+1.5);
+  });
+}
+
+/* SPEECH */
+const THAI_DIGITS = {'0':'ศูนย์','1':'หนึ่ง','2':'สอง','3':'สาม','4':'สี่',
+  '5':'ห้า','6':'หก','7':'เจ็ด','8':'แปด','9':'เก้า'};
+function numberToThaiDigits(num){
+  return String(num).padStart(2,'0').split('').map(d => THAI_DIGITS[d] || d).join('');
+}
+
+const activeSpeechResolvers = new Set();
+const speechQueue = [];
+let speechBusy = false;
+
+function cancelAllSpeech(){
+  if(!isAudioOwner()) return;
+  speechQueue.length = 0;
+  if('speechSynthesis' in window) try{ speechSynthesis.cancel(); }catch(e){}
+  for(const fn of [...activeSpeechResolvers]){
+    try{ fn(); }catch(e){}
+  }
+  activeSpeechResolvers.clear();
+  speechBusy = false;
+}
+
+function speakQueue(num){ return enqueueSpeech({ type:'queue', num }); }
+function speakMessage(text){ return enqueueSpeech({ type:'text', text }); }
+function enqueueSpeech(item){
+  return new Promise(resolve => {
+    if(!isAudioOwner()){
+      resolve(); return;
+    }
+    if(state.settings.muted || !state.settings.voiceEnabled || !('speechSynthesis' in window)){
+      resolve(); return;
+    }
+    speechQueue.push({ ...item, resolve });
+    processSpeechQueue();
+  });
+}
+async function processSpeechQueue(){
+  if(speechBusy) return;
+  speechBusy = true;
+  while(speechQueue.length > 0){
+    const item = speechQueue.shift();
+    try{ await playUtterance(item); }catch(e){}
+    item.resolve();
+  }
+  speechBusy = false;
+}
+function playUtterance(item){
+  return new Promise(resolve => {
+    const startTime = Date.now();
+    const minDuration = 2200;
+    const lang = state.settings.language;
+    let text, utterLang;
+
+    if(item.type === 'text'){
+      text = item.text;
+      utterLang = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-US' : 'th-TH';
+    } else {
+      const num = item.num;
+      if(lang === 'ar'){ text = `الرقم ${num}، يرجى التوجه إلى الشباك`; utterLang = 'ar-SA'; }
+      else if(lang === 'en'){ text = `Number ${String(num).padStart(2,'0').split('').join(' ')}, please proceed to the counter`; utterLang = 'en-US'; }
+      else { text = `คิวหมายเลข ${numberToThaiDigits(num)} กรุณาเข้าที่เคาน์เตอร์`; utterLang = 'th-TH'; }
+    }
+
+    let finished = false;
+    const finish = () => {
+      if(finished) return;
+      finished = true;
+      activeSpeechResolvers.delete(finish);
+      const elapsed = Date.now() - startTime;
+      if(elapsed < minDuration) setTimeout(resolve, minDuration - elapsed);
+      else resolve();
+    };
+    activeSpeechResolvers.add(finish);
+
+    try{
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = utterLang; u.rate = 0.85; u.pitch = 1; u.volume = state.settings.volume;
+      const voices = speechSynthesis.getVoices();
+      if(lang === 'th'){
+        const th = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+        if(th) u.voice = th;
+      }
+      u.onend = finish;
+      u.onerror = finish;
+      setTimeout(finish, 15000);
+      speechSynthesis.speak(u);
+    }catch(e){ finish(); }
+  });
+}
+
+/* QUEUE LOGIC */
+function fmtNum(n){
+  if(typeof n !== 'number' || isNaN(n) || n < 0) return '—';
+  return String(n).padStart(2,'0');
+}
+function incrementQueue(vip = false, opts = {}){
+  const { silent = false } = opts;
+  state.queue.current += 1;
+  state.queue.called = true;
+  state.queue.vip = vip;
+  const num = state.queue.current;
+  state.history.unshift({ number: num, time: Date.now(), vip });
+  state.history = state.history.slice(0, 50);
+  if(!silent){
+    state.callSeq = (state.callSeq || 0) + 1;
+    state.callEventNum = num;
+  }
+  saveState(); renderAll();
+  const heroEl = document.getElementById('heroNumber');
+  if(heroEl){
+    heroEl.classList.remove('pop');
+    void heroEl.offsetWidth;
+    heroEl.classList.add('pop');
+  }
+  return num;
+}
+function callNext(){
+  if(!isAudioOwner()) return;
+  ensureAudio();
+  const num = incrementQueue(false);
+  flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
+  if(state.settings.chimeEnabled) playChime();
+  setTimeout(() => { speakQueue(num); }, 900);
+  showToast(`เรียกคิว ${fmtNum(num)}`);
+}
+function callVip(){
+  if(!isAudioOwner()) return;
+  ensureAudio();
+  const num = incrementQueue(true);
+  flashScreen(); vibrate([100, 50, 100, 50, 100]); flashSoundWave(4000);
+  if(state.settings.chimeEnabled){ playChime(); setTimeout(playChime, 500); }
+  setTimeout(() => { speakQueue(num); }, 1300);
+  showToast(`⭐ เรียกคิวพิเศษ ${fmtNum(num)}`);
+}
+function recall(){
+  if(!isAudioOwner()) return;
+  if(!state.queue.called){ showToast('ยังไม่มีคิวที่เรียก'); return; }
+  ensureAudio();
+  state.callSeq = (state.callSeq || 0) + 1;
+  state.callEventNum = state.queue.current;
+  saveState();
+  flashSoundWave(3000);
+  if(state.settings.chimeEnabled) playChime();
+  setTimeout(() => { speakQueue(state.queue.current); }, 900);
+  showToast(`เรียกซ้ำคิว ${fmtNum(state.queue.current)}`);
+}
+function skip(){
+  state.queue.current += 1;
+  state.queue.called = true;
+  saveState(); renderAll();
+  showToast(`ข้ามไปคิว ${fmtNum(state.queue.current)}`);
+}
+function resetQueue(){
+  if(!confirm('ต้องการรีเซ็ตคิวทั้งหมดหรือไม่?')) return;
+  batchId++; quickBatchId++; quickRunning = false;
+  if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
+  cancelSleeps();
+  cancelAllSpeech();
+  state.settings.autoCallEnabled = false;
+  state.settings.autoCallCurrentRound = 0;
+  state.queue.current = state.settings.startNumber - 1;
+  state.queue.called = false; state.queue.vip = false;
+  state.history = [];
+  state.callSeq = 0; state.callEventNum = -1;
+  saveState(); renderAll();
+  updateQuickProgress(0, 0, null);
+  document.querySelectorAll('.quick-btn').forEach(b => {
+    b.classList.remove('running'); b.disabled = false;
+  });
+  showToast('รีเซ็ตคิวแล้ว');
+}
+function getPrevNumbers(){
+  const out = [], n = state.settings.showPrev;
+  for(let i = n; i >= 1; i--){
+    const v = state.queue.current - i;
+    if(v >= state.settings.startNumber && v >= 0) out.push(v);
+  }
+  return out;
+}
+function getNextNumbers(){
+  const out = [], n = state.settings.showNext;
+  for(let i = 1; i <= n; i++) out.push(state.queue.current + i);
+  return out;
+}
+function sleep(ms){
+  return new Promise(resolve => {
+    const t = setTimeout(() => { sleepResolvers.delete(t); resolve(); }, ms);
+    sleepResolvers.set(t, resolve);
+  });
+}
+function cancelSleeps(){
+  for(const [t, resolve] of sleepResolvers){ clearTimeout(t); resolve(); }
+  sleepResolvers.clear();
+}
+
+/* QUICK ACTIONS */
+async function quickAction(count){
+  if(!isAudioOwner()) return;
+  if(quickRunning){ showToast('Quick Action กำลังทำงาน'); return; }
+  count = Math.max(1, Math.min(50, count));
+  quickRunning = true;
+  const myQuickId = ++quickBatchId;
+  document.querySelectorAll('.quick-btn').forEach(b => {
+    if(parseInt(b.dataset.count) === count) b.classList.add('running');
+    b.disabled = true;
+  });
+
+  const delay = Math.max(0, Math.min(30, state.settings.quickDelay));
+  ensureAudio();
+
+  for(let i = 0; i < count; i++){
+    if(myQuickId !== quickBatchId) break;
+    const num = incrementQueue(false);
+    updateQuickProgress(i + 1, count, num);
+    showToast(`⚡ Quick ${i + 1}/${count} · คิว ${fmtNum(num)}`);
+    flashScreen(); vibrate([80, 40, 80]); flashSoundWave(3000);
+
+    if(state.settings.chimeEnabled){ playChime(); await sleep(700); }
+    if(myQuickId !== quickBatchId) break;
+    await speakQueue(num);
+    if(myQuickId !== quickBatchId) break;
+    if(i < count - 1 && delay > 0) await sleep(delay * 1000);
+  }
+
+  if(myQuickId === quickBatchId){
+    quickRunning = false;
+    document.querySelectorAll('.quick-btn').forEach(b => {
+      b.classList.remove('running'); b.disabled = false;
+    });
+    updateQuickProgress(0, 0, null);
+    showToast(`⚡ Quick เสร็จสิ้น (${count} คิว)`);
+  }
+}
+
+function updateQuickProgress(current, total, num){
+  const prog = document.getElementById('quickProgress');
+  const txt = document.getElementById('quickProgressText');
+  const fill = document.getElementById('quickProgressFill');
+  const numEl = document.getElementById('quickProgressNum');
+  if(!prog) return;
+  if(total === 0 || current === 0){ prog.classList.remove('active'); return; }
+  prog.classList.add('active');
+  txt.textContent = `${current}/${total}`;
+  fill.style.width = `${(current / total) * 100}%`;
+  numEl.textContent = num >= 0 ? fmtNum(num) : '—';
+}
+
+/* ANNOUNCEMENTS */
+async function announce(key){
+  if(!isAudioOwner()) return;
+  ensureAudio();
+  const text = ANNOUNCE_TEXTS[key]?.[state.settings.language] || ANNOUNCE_TEXTS[key]?.th || '';
+  if(!text) return;
+  state.announceSeq = (state.announceSeq || 0) + 1;
+  state.announceKey = key;
+  saveState();
+  flashSoundWave(4000);
+  if(state.settings.chimeEnabled) playChime();
+  await sleep(900);
+  await speakMessage(text);
+  showToast(`📢 ประกาศ: ${key === 'thankyou' ? 'ขอบคุณ' : 'เตรียมเงิน'}`);
+}
+
+/* AUTO CALL */
+function stopAutoCall(){
+  batchId++;
+  if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
+  cancelSleeps();
+  cancelAllSpeech();
+  state.settings.autoCallEnabled = false;
+  state.settings.autoCallCurrentRound = 0;
+  saveState(); renderAutoStatus();
+  showToast('หยุดออโต้แล้ว');
+}
+function stopAutoCallLocal(){
+  batchId++;
+  if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
+  cancelSleeps();
+  cancelAllSpeech();
+  renderAutoStatus();
+}
+function startAutoCall(){
+  if(!isAudioOwner()) return;
+  batchId++;
+  const myBatchId = batchId;
+  if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
+  cancelSleeps();
+  state.settings.autoCallEnabled = true;
+  state.settings.autoCallCurrentRound = 0;
+  saveState(); renderAutoStatus();
+  scheduleBatch(myBatchId);
+}
+function scheduleBatch(myBatchId){
+  if(myBatchId !== batchId) return;
+  if(!state.settings.autoCallEnabled) return;
+  const s = state.settings;
+  if(s.autoCallRounds > 0 && s.autoCallCurrentRound >= s.autoCallRounds){
+    stopAutoCall();
+    showToast('จบรอบการเรียกอัตโนมัติ');
+    return;
+  }
+  const interval = Math.max(5, s.autoCallInterval) * 1000;
+  autoCallTimer = setTimeout(async () => {
+    autoCallTimer = null;
+    if(myBatchId !== batchId) return;
+    if(!state.settings.autoCallEnabled) return;
+    state.settings.autoCallCurrentRound++;
+    saveState(); renderAutoStatus();
+    try{ await runBatch(myBatchId); }catch(e){ console.warn('batch error', e); }
+    if(myBatchId !== batchId) return;
+    if(!state.settings.autoCallEnabled) return;
+    renderAutoStatus();
+    scheduleBatch(myBatchId);
+  }, interval);
+}
+async function runBatch(myBatchId){
+  const count = Math.max(1, Math.min(50, state.settings.autoCallCount));
+  for(let i = 0; i < count; i++){
+    if(myBatchId !== batchId) return;
+    if(!state.settings.autoCallEnabled) return;
+    const repeats = Math.max(1, Math.min(5, state.settings.autoCallRepeat));
+    const seqDelay = Math.max(1, Math.min(60, state.settings.autoCallSequenceDelay));
+    const repDelay = Math.max(1, Math.min(30, state.settings.autoCallRepeatDelay));
+
+    const num = incrementQueue(false);
+    setBatchProgress(i + 1, count, num);
+    showToast(`เรียกคิว ${fmtNum(num)} (${i+1}/${count})`);
+    flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
+
+    for(let r = 0; r < repeats; r++){
+      if(myBatchId !== batchId) return;
+      if(!state.settings.autoCallEnabled) return;
+      if(state.settings.chimeEnabled) playChime();
+      await sleep(700);
+      if(myBatchId !== batchId) return;
+      if(!state.settings.autoCallEnabled) return;
+      await speakQueue(num);
+      if(myBatchId !== batchId) return;
+      if(!state.settings.autoCallEnabled) return;
+      if(r < repeats - 1 && repDelay > 0) await sleep(repDelay * 1000);
+    }
+    if(i < count - 1) await sleep(seqDelay * 1000);
+  }
+}
+function setBatchProgress(current, total, num){
+  const txt = document.getElementById('autoStatusText');
+  if(txt && state.settings.autoCallEnabled){
+    txt.textContent = `กำลังเรียก ${current}/${total} · คิว ${fmtNum(num)}`;
+  }
+}
+function updateAutoCallFromState(){
+  if(!state.settings.autoCallEnabled && autoCallTimer) stopAutoCallLocal();
+}
+
+/* LOGO */
+function processLogoFile(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSize = 200;
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if(w > h){ h = Math.round(h * maxSize / w); w = maxSize; }
+        else { w = Math.round(w * maxSize / h); h = maxSize; }
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function renderLogo(){
+  const hasLogo = !!state.settings.logoData;
+  const brandLogo = document.getElementById('brandLogo');
+  const brandImg = document.getElementById('brandLogoImg');
+  if(brandLogo && brandImg){
+    brandLogo.classList.toggle('has-image', hasLogo);
+    if(hasLogo) brandImg.src = state.settings.logoData;
+  }
+  const logoPreview = document.getElementById('logoPreview');
+  const logoPreviewImg = document.getElementById('logoPreviewImg');
+  if(logoPreview && logoPreviewImg){
+    logoPreview.classList.toggle('has-image', hasLogo);
+    if(hasLogo) logoPreviewImg.src = state.settings.logoData;
+  }
+}
+
+/* RENDER */
+function renderHero(){
+  const el = document.getElementById('heroNumber'), st = document.getElementById('heroStatus');
+  if(!el) return;
+  if(state.queue.called){
+    el.textContent = fmtNum(state.queue.current);
+    el.classList.remove('idle');
+    st.textContent = `กำลังเรียกคิวที่ ${fmtNum(state.queue.current)}${state.queue.vip?' · ⭐ VIP':''} · กรุณาเข้าที่เคาน์เตอร์`;
+  } else {
+    el.textContent = '— — —'; el.classList.add('idle'); st.textContent = 'ยังไม่มีการเรียกคิว';
+  }
+  const prev = getPrevNumbers(), next = getNextNumbers();
+  const prevRow = document.getElementById('miniPrevRow');
+  if(prevRow){
+    if(prev.length === 0){ prevRow.innerHTML = '<span class="p">—</span>'; }
+    else {
+      const showPrev = prev.slice(-3);
+      prevRow.innerHTML = showPrev.map(n => `<span class="p">${fmtNum(n)}</span>`).join('');
+    }
+  }
+  const miniNext = document.getElementById('miniNext');
+  if(miniNext){
+    if(state.queue.called){ miniNext.textContent = fmtNum(next[0]); }
+    else { miniNext.textContent = fmtNum(state.settings.startNumber); }
+  }
+  document.getElementById('miniCount').textContent = state.history.length;
+}
+function renderHistory(){
+  const el = document.getElementById('historyList'); if(!el) return;
+  if(!state.history.length){
+    el.innerHTML = '<div style="color:var(--muted);font-size:11px;text-align:center;padding:10px">ยังไม่มีประวัติ</div>';
+    return;
+  }
+  el.innerHTML = state.history.slice(0, 20).map(h => {
+    const t = new Date(h.time);
+    const ts = String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    return `<div class="history-item" data-num="${h.number}" role="button" tabindex="0">
+      <span class="hn">${h.vip?'⭐ ':''}${fmtNum(h.number)}</span>
+      <span class="hist-label">เรียกคิว</span>
+      <span class="ht">${ts}</span>
+      <svg class="hist-play" viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.history-item').forEach(item => {
+    item.onclick = () => replayCall(parseInt(item.dataset.num));
+    item.onkeydown = (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); replayCall(parseInt(item.dataset.num)); }
+    };
+  });
+}
+function replayCall(num){
+  if(isNaN(num)) return;
+  if(!isAudioOwner()) return;
+  ensureAudio();
+  flashSoundWave(3000);
+  if(state.settings.chimeEnabled) playChime();
+  setTimeout(() => { speakQueue(num); }, 900);
+  showToast(`🔊 เล่นเสียง คิว ${fmtNum(num)}`);
+}
+function renderAutoStatus(){
+  const el = document.getElementById('autoStatus');
+  const txt = document.getElementById('autoStatusText');
+  const tg = document.getElementById('toggleAuto');
+  if(!el) return;
+  if(state.settings.autoCallEnabled){
+    el.classList.add('active'); tg.classList.add('on');
+    const r = state.settings.autoCallCurrentRound;
+    const total = state.settings.autoCallRounds;
+    const count = state.settings.autoCallCount;
+    const repeat = state.settings.autoCallRepeat;
+    txt.textContent = `ทำงาน · รอบ ${r}${total>0?`/${total}`:''} · ${count} คิว · ซ้ำ ${repeat}x`;
+  } else {
+    el.classList.remove('active'); tg.classList.remove('on');
+    txt.textContent = 'ปิดอยู่';
+  }
+}
+function renderPrayerPanel(){
+  const info = getPrayerInfo();
+  document.getElementById('prayerNextName').textContent = info.nextPrayer.nameTh + ' · ' + info.nextPrayer.name;
+  document.getElementById('prayerNextTime').textContent = info.nextPrayer.timeStr;
+  document.getElementById('prayerNextCd').textContent = fmtCountdown(info.countdownMin);
+  const list = document.getElementById('prayerList');
+  list.innerHTML = info.items.map(p => {
+    const isNext = p.key === info.nextPrayer.key;
+    return `<div class="prayer-item ${isNext?'next':''}">${p.icon}<span class="pname">${p.nameTh} <span style="color:var(--muted);font-size:10px">${p.name}</span></span><span class="ptime">${p.timeStr}</span></div>`;
+  }).join('');
+}
+function renderControl(){
+  renderHero(); renderHistory(); renderAutoStatus(); renderPrayerPanel(); renderLogo();
+  const s = state.settings;
+  const setVal = (id, v) => {
+    const e = document.getElementById(id);
+    if(e && document.activeElement !== e) e.value = v;
+  };
+  setVal('setName', s.name);
+  setVal('setStart', s.startNumber);
+  setVal('inpInterval', s.autoCallInterval);
+  setVal('inpCount', s.autoCallCount);
+  setVal('inpRounds', s.autoCallRounds);
+  setVal('inpRepeat', s.autoCallRepeat);
+  setVal('inpSeqDelay', s.autoCallSequenceDelay);
+  setVal('inpRepDelay', s.autoCallRepeatDelay);
+  setVal('inpQuickDelay', s.quickDelay);
+  setVal('inpPrayerReminder', s.prayerReminderMinutes);
+  setVal('setVolume', Math.round(s.volume*100));
+  const sl = document.getElementById('setLang'); if(sl) sl.value = s.language;
+  const sp = document.getElementById('setShowPrev'); if(sp) sp.value = s.showPrev;
+  const sn = document.getElementById('setShowNext'); if(sn) sn.value = s.showNext;
+  document.getElementById('toggleVoice').classList.toggle('on', s.voiceEnabled);
+  document.getElementById('toggleChime').classList.toggle('on', s.chimeEnabled);
+  document.getElementById('togglePrayerReminder').classList.toggle('on', s.prayerReminderEnabled);
+  document.querySelectorAll('.theme-swatch').forEach(sw => {
+    sw.classList.toggle('active', sw.dataset.theme === s.theme);
+  });
+  const mi = document.getElementById('muteIcon');
+  if(mi) mi.innerHTML = s.muted
+    ? '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/>'
+    : '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/>';
+}
+function renderAll(){ renderControl(); }
+
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById('toast'); if(!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function showQR(){
+  const url = `${location.protocol}//${location.hostname}:${location.port||80}/control.html`;
+  document.getElementById('qrUrl').textContent = url;
+  document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+  document.getElementById('qrModal').classList.add('show');
+}
+function switchTab(tab){
+  document.querySelectorAll('.mobile-tab button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  const side = document.getElementById('sidePanel');
+  if(tab === 'settings') side.classList.add('mobile-show');
+  else side.classList.remove('mobile-show');
+}
+function setupNumInputs(){
+  document.querySelectorAll('.num-input').forEach(wrap => {
+    const input = wrap.querySelector('input[type="number"]');
+    if(!input) return;
+    const dec = wrap.querySelector('.dec');
+    const inc = wrap.querySelector('.inc');
+    const clamp = (v) => {
+      const min = parseInt(input.min) || 0;
+      const max = parseInt(input.max) || 9999;
+      return Math.max(min, Math.min(max, v));
+    };
+    if(dec) dec.onclick = () => {
+      const v = parseInt(input.value) || 0;
+      input.value = clamp(v - 1);
+      input.dispatchEvent(new Event('change'));
+    };
+    if(inc) inc.onclick = () => {
+      const v = parseInt(input.value) || 0;
+      input.value = clamp(v + 1);
+      input.dispatchEvent(new Event('change'));
+    };
+  });
+}
+
+function bindEvents(){
+  document.getElementById('btnNext').onclick = callNext;
+  document.getElementById('btnRecall').onclick = recall;
+  document.getElementById('btnSkip').onclick = skip;
+  document.getElementById('btnVip').onclick = callVip;
+  document.getElementById('btnReset').onclick = resetQueue;
+  document.getElementById('btnTestSound').onclick = () => {
+    ensureAudio(); playChime(); flashSoundWave(3000);
+    setTimeout(() => {
+      speakQueue(state.queue.called ? state.queue.current : state.settings.startNumber);
+    }, 900);
+    showToast('ทดสอบเสียง');
+  };
+  document.getElementById('btnMute').onclick = () => {
+    state.settings.muted = !state.settings.muted;
+    saveState(); renderControl();
+    showToast(state.settings.muted ? 'ปิดเสียงแล้ว' : 'เปิดเสียงแล้ว');
+  };
+  document.getElementById('btnQR').onclick = showQR;
+  document.getElementById('btnTV').onclick = () => {
+    window.open(location.pathname.replace('control.html','tv.html') + '?mode=tv', '_blank', 'width=1600,height=900');
+  };
+  document.querySelectorAll('.quick-btn').forEach(btn => {
+    btn.onclick = () => quickAction(parseInt(btn.dataset.count));
+  });
+  document.getElementById('btnThankYou').onclick = () => announce('thankyou');
+  document.getElementById('btnPrepare').onclick = () => announce('prepare');
+
+  document.getElementById('btnLogoUpload').onclick = () => {
+    document.getElementById('logoFileInput').click();
+  };
+  document.getElementById('logoFileInput').onchange = async (e) => {
+    const file = e.target.files[0];
+    if(!file) return;
+    try{
+      const dataUrl = await processLogoFile(file);
+      state.settings.logoData = dataUrl;
+      saveState(); renderLogo();
+      showToast('📷 เปลี่ยนโลโก้แล้ว');
+    }catch(err){ showToast('❌ โหลดรูปไม่สำเร็จ'); }
+    e.target.value = '';
+  };
+  document.getElementById('btnLogoReset').onclick = () => {
+    if(!state.settings.logoData){ showToast('ยังไม่มีโลโก้'); return; }
+    state.settings.logoData = null;
+    saveState(); renderLogo();
+    showToast('🗑️ รีเซ็ตโลโก้แล้ว');
+  };
+
+  document.getElementById('toggleAuto').onclick = () => {
+    if(state.settings.autoCallEnabled) stopAutoCall(); else startAutoCall();
+  };
+  document.getElementById('togglePrayerReminder').onclick = (e) => {
+    state.settings.prayerReminderEnabled = !state.settings.prayerReminderEnabled;
+    e.currentTarget.classList.toggle('on', state.settings.prayerReminderEnabled);
+    if(state.settings.prayerReminderEnabled){
+      lastRemindedPrayerKey = null;
+      showToast('🔔 เปิดแจ้งเตือนละหมาด');
+      checkPrayerReminder();
+    } else { showToast('🔕 ปิดแจ้งเตือนละหมาด'); }
+    saveState();
+  };
+
+  const bindNum = (id, key, min, max) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const handler = () => {
+      let v = parseInt(el.value);
+      if(isNaN(v)) v = min;
+      v = Math.max(min, Math.min(max, v));
+      el.value = v;
+      state.settings[key] = v;
+      saveState(); renderAutoStatus();
+    };
+    el.onchange = handler; el.onblur = handler;
+  };
+  bindNum('inpInterval', 'autoCallInterval', 5, 3600);
+  bindNum('inpCount', 'autoCallCount', 1, 50);
+  bindNum('inpRounds', 'autoCallRounds', 0, 999);
+  bindNum('inpRepeat', 'autoCallRepeat', 1, 5);
+  bindNum('inpSeqDelay', 'autoCallSequenceDelay', 1, 60);
+  bindNum('inpRepDelay', 'autoCallRepeatDelay', 1, 30);
+  bindNum('inpQuickDelay', 'quickDelay', 0, 30);
+  bindNum('inpPrayerReminder', 'prayerReminderMinutes', 1, 60);
+
+  document.getElementById('setName').onchange = (e) => {
+    state.settings.name = e.target.value || 'Noor Queue';
+    saveState(); renderAll();
+  };
+  document.getElementById('setStart').onchange = (e) => {
+    let v = parseInt(e.target.value); if(isNaN(v)) v = 0;
+    state.settings.startNumber = v;
+    if(!state.queue.called) state.queue.current = v - 1;
+    saveState(); renderAll();
+  };
+  document.getElementById('setLang').onchange = (e) => {
+    state.settings.language = e.target.value;
+    saveState(); renderAll();
+  };
+  document.getElementById('toggleVoice').onclick = (e) => {
+    state.settings.voiceEnabled = !state.settings.voiceEnabled;
+    e.currentTarget.classList.toggle('on', state.settings.voiceEnabled);
+    saveState();
+  };
+  document.getElementById('toggleChime').onclick = (e) => {
+    state.settings.chimeEnabled = !state.settings.chimeEnabled;
+    e.currentTarget.classList.toggle('on', state.settings.chimeEnabled);
+    saveState();
+  };
+  document.getElementById('setVolume').oninput = (e) => {
+    state.settings.volume = e.target.value/100; saveState();
+  };
+  document.getElementById('setShowPrev').onchange = (e) => {
+    state.settings.showPrev = parseInt(e.target.value);
+    saveState(); renderAll();
+  };
+  document.getElementById('setShowNext').onchange = (e) => {
+    state.settings.showNext = parseInt(e.target.value);
+    saveState(); renderAll();
+  };
+  document.querySelectorAll('.theme-swatch').forEach(sw => {
+    sw.onclick = () => {
+      const theme = sw.dataset.theme;
+      state.settings.theme = theme;
+      applyTheme(theme); saveState(); renderControl();
+      showToast(`เปลี่ยนธีม: ${sw.getAttribute('aria-label')}`);
+    };
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+    if(e.code === 'Space'){ e.preventDefault(); callNext(); }
+    if(e.code === 'KeyR') recall();
+    if(e.code === 'KeyS') skip();
+    if(e.code === 'KeyV') callVip();
+    if(e.code === 'KeyM') document.getElementById('btnMute').click();
+    if(e.code === 'Digit1') quickAction(1);
+    if(e.code === 'Digit2') quickAction(2);
+    if(e.code === 'Digit3') quickAction(3);
+    if(e.code === 'Digit5') quickAction(5);
+  });
+
+  document.querySelectorAll('.mobile-tab button').forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+  const sc = document.getElementById('sideCloseBtn');
+  if(sc) sc.onclick = () => switchTab('control');
+}
+
+function init(){
+  loadState();
+  if(state.settings.autoCallEnabled){
+    state.settings.autoCallEnabled = false;
+    state.settings.autoCallCurrentRound = 0;
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  if(typeof state.callSeq !== 'number') state.callSeq = 0;
+  if(typeof state.callEventNum !== 'number') state.callEventNum = -1;
+  if(typeof state.announceSeq !== 'number') state.announceSeq = 0;
+  if(typeof state.settings.quickDelay !== 'number') state.settings.quickDelay = 1;
+  if(typeof state.settings.audioOwner !== 'string') state.settings.audioOwner = 'control';
+  if(!state.queue.called && state.queue.current < state.settings.startNumber - 1){
+    state.queue.current = state.settings.startNumber - 1;
+  }
+  applyTheme(state.settings.theme);
+  bindEvents(); setupNumInputs(); renderControl();
+  connectWS();
+  window.addEventListener('storage', (e) => {
+    if(e.key === STORAGE_KEY){
+      try{
+        state = deepMerge(state, JSON.parse(e.newValue));
+        applyTheme(state.settings.theme);
+        renderAll(); updateAutoCallFromState();
+      }catch(err){}
+    }
+  });
+  setInterval(checkPrayerReminder, 30000);
+  setTimeout(checkPrayerReminder, 2000);
+  setInterval(renderPrayerPanel, 30000);
+  if('speechSynthesis' in window){
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+  }
+  window.addEventListener('orientationchange', () => setTimeout(renderControl, 100));
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 900) document.getElementById('sidePanel').classList.remove('mobile-show');
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
