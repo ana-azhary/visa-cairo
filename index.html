@@ -736,8 +736,8 @@ svg{display:block}
           <span id="autoStatusText">ปิดอยู่</span>
         </div>
         <div class="auto-hint">
-          💡 Quick Actions รอเสียงพูดจบก่อน แล้วเว้นตามวินาทีที่ตั้ง<br>
-          💡 ตั้ง 0 = เรียกคิวถัดไปทันทีหลังเสียงพูดจบ
+          💡 ระบบจะรอเสียงพูดจบก่อน แล้วเว้นตามวินาทีที่ตั้ง<br>
+          💡 กดซ้ำ/กดเร็ว ระบบจัดคิวให้อัตโนมัติ — ไม่มีเสียงทับ
         </div>
       </div>
 
@@ -981,7 +981,6 @@ if(channel){
   };
 }
 
-// 🔑 GitHub Pages: no WebSocket — use BroadcastChannel only
 function connectWS(){
   if(channel){
     setConnStatus(true);
@@ -996,6 +995,96 @@ function setConnStatus(on){
   if(txt) txt.textContent = on ? 'SYNC ACTIVE' : 'OFFLINE';
 }
 function applyTheme(theme){ document.documentElement.setAttribute('data-theme', theme || 'cyan'); }
+
+/* ============ AUDIO (v11 — async-safe) ============ */
+let audioCtx = null;
+
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+
+async function ensureAudioAsync(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === 'suspended'){
+    try { await audioCtx.resume(); } catch(e){}
+  }
+  return audioCtx;
+}
+
+// Silent warmup to wake audio pipeline (must be called from user gesture)
+async function activateAudio(){
+  const ctx = await ensureAudioAsync();
+  if(!ctx || ctx.state !== 'running') return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0001;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.01);
+  } catch(e){}
+}
+
+// Async chime — waits for audio context to be ready
+async function playChimeAsync(){
+  if(state.settings.muted) return;
+  try {
+    const ctx = await ensureAudioAsync();
+    if(!ctx || ctx.state !== 'running') return;
+    const vol = state.settings.volume, now = ctx.currentTime;
+    const notes = [{f:523.25,t:0},{f:659.25,t:0.12},{f:783.99,t:0.24},{f:1046.5,t:0.36}];
+    notes.forEach(n => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = n.f;
+      gain.gain.setValueAtTime(0, now+n.t);
+      gain.gain.linearRampToValueAtTime(0.25*vol, now+n.t+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now+n.t+1.4);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now+n.t); osc.stop(now+n.t+1.5);
+    });
+  } catch(e) {
+    console.warn('playChimeAsync error:', e);
+  }
+}
+
+// Sync chime (legacy compat)
+function playChime(){
+  playChimeAsync().catch(()=>{});
+}
+
+function flashSoundWave(duration = 2500){
+  const el = document.getElementById('soundWave'); if(!el) return;
+  el.classList.add('active');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('active'), duration);
+}
+function flashScreen(){
+  const el = document.getElementById('flashOverlay'); if(!el) return;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+function vibrate(pattern){
+  if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} }
+}
+
+// Resume audio when page becomes visible again
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden && audioCtx && audioCtx.state === 'suspended'){
+    audioCtx.resume().catch(()=>{});
+  }
+});
+
+// Resume audio on any user interaction (safety net)
+['click', 'touchstart', 'keydown'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    if(audioCtx && audioCtx.state === 'suspended'){
+      audioCtx.resume().catch(()=>{});
+    }
+  }, { passive: true });
+});
 
 /* PRAYER */
 const CAIRO = { lat:30.0444, lon:31.2357 };
@@ -1100,51 +1189,12 @@ function triggerPrayerReminder(prayer, minutes){
   if(lang === 'ar') text = `تنبيه: بعد ${minutes} دقيقة يحين وقت صلاة ${prayer.name}`;
   else if(lang === 'en') text = `Reminder: in ${minutes} minutes, it's time for ${prayer.nameTh} prayer`;
   else text = `เตือนความจำ ในอีก ${minutes} นาที จะถึงเวลาละหมาด${prayer.nameTh}`;
-  if(state.settings.chimeEnabled) playChime();
   flashSoundWave(3500);
-  setTimeout(() => { speakMessage(text); }, 1200);
+  enqueueCall({ num: null, vip: false, repeats: 1, text });
   showToast(`🕌 เตือนละหมาด${prayer.nameTh} ในอีก ${minutes} นาที`);
 }
 
-/* AUDIO */
-let audioCtx = null;
-function ensureAudio(){
-  if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
-  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
-}
-function flashSoundWave(duration = 2500){
-  const el = document.getElementById('soundWave'); if(!el) return;
-  el.classList.add('active');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('active'), duration);
-}
-function flashScreen(){
-  const el = document.getElementById('flashOverlay'); if(!el) return;
-  el.classList.remove('flash');
-  void el.offsetWidth;
-  el.classList.add('flash');
-}
-function vibrate(pattern){
-  if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} }
-}
-function playChime(){
-  if(state.settings.muted) return;
-  const ctx = ensureAudio(); if(!ctx) return;
-  const vol = state.settings.volume, now = ctx.currentTime;
-  const notes = [{f:523.25,t:0},{f:659.25,t:0.12},{f:783.99,t:0.24},{f:1046.5,t:0.36}];
-  notes.forEach(n => {
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = 'sine'; osc.frequency.value = n.f;
-    gain.gain.setValueAtTime(0, now+n.t);
-    gain.gain.linearRampToValueAtTime(0.25*vol, now+n.t+0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now+n.t+1.4);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(now+n.t); osc.stop(now+n.t+1.5);
-  });
-}
-
-/* SPEECH */
+/* ============ SPEECH ============ */
 const THAI_DIGITS = {'0':'ศูนย์','1':'หนึ่ง','2':'สอง','3':'สาม','4':'สี่',
   '5':'ห้า','6':'หก','7':'เจ็ด','8':'แปด','9':'เก้า'};
 function numberToThaiDigits(num){
@@ -1230,6 +1280,100 @@ function playUtterance(item){
   });
 }
 
+/* ============ UNIFIED CALL QUEUE (v11) ============ */
+// Each item = chime + speech + repeats as ONE atomic unit
+// Guarantees: no overlap even with rapid presses
+const callQueue = [];
+let callQueueBusy = false;
+let callQueueToken = 0;
+const callQueueResolvers = new Set();
+
+function enqueueCall(item){
+  return new Promise(resolve => {
+    const entry = { ...item, resolve, token: callQueueToken };
+    callQueue.push(entry);
+    callQueueResolvers.add(resolve);
+    if(!callQueueBusy){
+      processCallQueue();
+    }
+  });
+}
+
+function cancelCallQueue(){
+  callQueueToken++;
+  callQueue.length = 0;
+  for(const resolve of [...callQueueResolvers]){
+    try { resolve(); } catch(e){}
+  }
+  callQueueResolvers.clear();
+}
+
+async function processCallQueue(){
+  if(callQueueBusy) return;
+  callQueueBusy = true;
+  try {
+    while(callQueue.length > 0){
+      const item = callQueue.shift();
+      callQueueResolvers.delete(item.resolve);
+      try {
+        await playCallItem(item);
+      } catch(e) {
+        console.warn('playCallItem error:', e);
+      }
+      item.resolve();
+    }
+  } finally {
+    callQueueBusy = false;
+  }
+  // Process any items added during the finally block
+  if(callQueue.length > 0){
+    processCallQueue();
+  }
+}
+
+async function playCallItem(item){
+  const { num, vip, repeats, repDelay, batchCheck, text, token } = item;
+  if(token !== callQueueToken) return;
+  if(batchCheck && !batchCheck()) return;
+
+  await ensureAudioAsync();
+
+  const reps = Math.max(1, repeats || 1);
+  for(let r = 0; r < reps; r++){
+    if(token !== callQueueToken) return;
+    if(batchCheck && !batchCheck()) return;
+
+    // Chime
+    if(state.settings.chimeEnabled){
+      await playChimeAsync();
+      await sleep(700);
+    }
+
+    if(token !== callQueueToken) return;
+    if(batchCheck && !batchCheck()) return;
+
+    // Speech
+    if(state.settings.voiceEnabled){
+      if(text){
+        await speakMessage(text);
+      } else {
+        await speakQueue(num);
+      }
+    } else if(!state.settings.chimeEnabled){
+      // No sound configured — still give timing
+      await sleep(500);
+    }
+
+    if(token !== callQueueToken) return;
+    if(batchCheck && !batchCheck()) return;
+
+    // Repeat delay
+    if(r < reps - 1 && repDelay > 0){
+      await sleep(repDelay * 1000);
+    }
+  }
+}
+
 /* QUEUE LOGIC */
 function fmtNum(n){
   if(typeof n !== 'number' || isNaN(n) || n < 0) return '—';
@@ -1256,20 +1400,19 @@ function incrementQueue(vip = false, opts = {}){
   }
   return num;
 }
+
 function callNext(){
   ensureAudio();
   const num = incrementQueue(false);
   flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
-  if(state.settings.chimeEnabled) playChime();
-  setTimeout(() => { speakQueue(num); }, 900);
+  enqueueCall({ num, vip: false, repeats: 1 });
   showToast(`เรียกคิว ${fmtNum(num)}`);
 }
 function callVip(){
   ensureAudio();
   const num = incrementQueue(true);
   flashScreen(); vibrate([100, 50, 100, 50, 100]); flashSoundWave(4000);
-  if(state.settings.chimeEnabled){ playChime(); setTimeout(playChime, 500); }
-  setTimeout(() => { speakQueue(num); }, 1300);
+  enqueueCall({ num, vip: true, repeats: 1 });
   showToast(`⭐ เรียกคิวพิเศษ ${fmtNum(num)}`);
 }
 function recall(){
@@ -1279,8 +1422,7 @@ function recall(){
   state.callEventNum = state.queue.current;
   saveState();
   flashSoundWave(3000);
-  if(state.settings.chimeEnabled) playChime();
-  setTimeout(() => { speakQueue(state.queue.current); }, 900);
+  enqueueCall({ num: state.queue.current, vip: state.queue.vip, repeats: 1 });
   showToast(`เรียกซ้ำคิว ${fmtNum(state.queue.current)}`);
 }
 function skip(){
@@ -1295,6 +1437,7 @@ function resetQueue(){
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
   cancelSleeps();
   cancelAllSpeech();
+  cancelCallQueue();
   state.settings.autoCallEnabled = false;
   state.settings.autoCallCurrentRound = 0;
   state.queue.current = state.settings.startNumber - 1;
@@ -1346,6 +1489,8 @@ async function quickAction(count){
   const delay = Math.max(0, Math.min(30, state.settings.quickDelay));
   ensureAudio();
 
+  const batchCheck = () => myQuickId === quickBatchId;
+
   for(let i = 0; i < count; i++){
     if(myQuickId !== quickBatchId) break;
     const num = incrementQueue(false);
@@ -1353,9 +1498,8 @@ async function quickAction(count){
     showToast(`⚡ Quick ${i + 1}/${count} · คิว ${fmtNum(num)}`);
     flashScreen(); vibrate([80, 40, 80]); flashSoundWave(3000);
 
-    if(state.settings.chimeEnabled){ playChime(); await sleep(700); }
-    if(myQuickId !== quickBatchId) break;
-    await speakQueue(num);
+    // Await the entire call (chime + speech) to finish
+    await enqueueCall({ num, vip: false, repeats: 1, batchCheck });
     if(myQuickId !== quickBatchId) break;
     if(i < count - 1 && delay > 0) await sleep(delay * 1000);
   }
@@ -1392,9 +1536,10 @@ async function announce(key){
   state.announceKey = key;
   saveState();
   flashSoundWave(4000);
-  if(state.settings.chimeEnabled) playChime();
-  await sleep(900);
-  await speakMessage(text);
+
+  // Queue it (will play after any current call finishes)
+  await enqueueCall({ num: null, vip: false, repeats: 1, text });
+
   showToast(`📢 ประกาศ: ${key === 'thankyou' ? 'ขอบคุณ' : 'เตรียมเงิน'}`);
 }
 
@@ -1404,6 +1549,7 @@ function stopAutoCall(){
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
   cancelSleeps();
   cancelAllSpeech();
+  cancelCallQueue();
   state.settings.autoCallEnabled = false;
   state.settings.autoCallCurrentRound = 0;
   saveState(); renderAutoStatus();
@@ -1414,9 +1560,12 @@ function stopAutoCallLocal(){
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
   cancelSleeps();
   cancelAllSpeech();
+  cancelCallQueue();
   renderAutoStatus();
 }
 function startAutoCall(){
+  // 🔑 Warm up audio during user gesture
+  activateAudio().catch(()=>{});
   batchId++;
   const myBatchId = batchId;
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
@@ -1451,6 +1600,8 @@ function scheduleBatch(myBatchId){
 }
 async function runBatch(myBatchId){
   const count = Math.max(1, Math.min(50, state.settings.autoCallCount));
+  const batchCheck = () => myBatchId === batchId && state.settings.autoCallEnabled;
+
   for(let i = 0; i < count; i++){
     if(myBatchId !== batchId) return;
     if(!state.settings.autoCallEnabled) return;
@@ -1463,18 +1614,11 @@ async function runBatch(myBatchId){
     showToast(`เรียกคิว ${fmtNum(num)} (${i+1}/${count})`);
     flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
 
-    for(let r = 0; r < repeats; r++){
-      if(myBatchId !== batchId) return;
-      if(!state.settings.autoCallEnabled) return;
-      if(state.settings.chimeEnabled) playChime();
-      await sleep(700);
-      if(myBatchId !== batchId) return;
-      if(!state.settings.autoCallEnabled) return;
-      await speakQueue(num);
-      if(myBatchId !== batchId) return;
-      if(!state.settings.autoCallEnabled) return;
-      if(r < repeats - 1 && repDelay > 0) await sleep(repDelay * 1000);
-    }
+    // 🔑 Queue the entire call (chime + repeats of speech) — await until done
+    await enqueueCall({ num, vip: false, repeats, repDelay, batchCheck });
+
+    if(myBatchId !== batchId) return;
+    if(!state.settings.autoCallEnabled) return;
     if(i < count - 1) await sleep(seqDelay * 1000);
   }
 }
@@ -1582,8 +1726,7 @@ function replayCall(num){
   if(isNaN(num)) return;
   ensureAudio();
   flashSoundWave(3000);
-  if(state.settings.chimeEnabled) playChime();
-  setTimeout(() => { speakQueue(num); }, 900);
+  enqueueCall({ num, vip: false, repeats: 1 });
   showToast(`🔊 เล่นเสียง คิว ${fmtNum(num)}`);
 }
 function renderAutoStatus(){
@@ -1656,7 +1799,6 @@ function showToast(msg){
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function showQR(){
-  // GitHub Pages: URL คือ URL ปัจจุบัน
   const url = location.href.split('?')[0];
   document.getElementById('qrUrl').textContent = url;
   document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
@@ -1701,10 +1843,9 @@ function bindEvents(){
   document.getElementById('btnVip').onclick = callVip;
   document.getElementById('btnReset').onclick = resetQueue;
   document.getElementById('btnTestSound').onclick = () => {
-    ensureAudio(); playChime(); flashSoundWave(3000);
-    setTimeout(() => {
-      speakQueue(state.queue.called ? state.queue.current : state.settings.startNumber);
-    }, 900);
+    ensureAudio();
+    const num = state.queue.called ? state.queue.current : state.settings.startNumber;
+    enqueueCall({ num, vip: false, repeats: 1 });
     showToast('ทดสอบเสียง');
   };
   document.getElementById('btnMute').onclick = () => {
@@ -1713,8 +1854,6 @@ function bindEvents(){
     showToast(state.settings.muted ? 'ปิดเสียงแล้ว' : 'เปิดเสียงแล้ว');
   };
   document.getElementById('btnQR').onclick = showQR;
-
-  // 🔑 GitHub Pages: เปิด tv.html
   document.getElementById('btnTV').onclick = () => {
     window.open('./tv.html', '_blank', 'width=1600,height=900');
   };
