@@ -1,0 +1,15 @@
+{
+  "name": "noor-queue",
+  "version": "10.0.0",
+  "description": "Noor Queue — Smart Queue Calling System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "author": "BangcaIroT",
+  "license": "MIT"
+}
