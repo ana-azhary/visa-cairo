@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Noor Queue — Control v11</title>
+<title>Noor Queue — Control</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -396,39 +396,15 @@ svg{display:block}
 .history-item .hist-play{color:var(--primary);margin-left:6px;opacity:.7;
   transition:opacity .15s;flex-shrink:0}
 
-/* ============ SIGNATURE v9 — อยู่ในกรอบ, ไม่ทับ, ไม่เด่น ============ */
-.signature{
-  position:relative;
-  margin:16px 0 8px;
-  padding:14px 18px;
-  border-radius:14px;
-  background:linear-gradient(135deg,rgba(var(--primary-rgb),.05),rgba(var(--accent-rgb),.03));
-  border:1px solid var(--border);
-  box-shadow:0 0 15px rgba(var(--primary-rgb),.08);
-  overflow:hidden;
-  flex-shrink:0;
-  display:flex;
-  align-items:baseline;
-  justify-content:center;
-  gap:0;
-  font-family:'Orbitron',sans-serif;
-  font-size:11px;
-  letter-spacing:1.5px;
-  line-height:1;
-  font-weight:600;
-  white-space:nowrap;
-  text-align:center;
-}
-.signature::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.12),transparent);
-  animation:scanHero 5s ease-in-out infinite;pointer-events:none}
+.signature{display:flex;align-items:baseline;justify-content:center;gap:0;
+  margin:16px 0 8px;padding:6px 0;font-family:'Orbitron',sans-serif;
+  font-size:11px;letter-spacing:1.5px;line-height:1;font-weight:600;
+  white-space:nowrap;text-align:center;flex-shrink:0}
 .signature .sig-pre{color:var(--muted);font-weight:400;font-size:10px;
-  letter-spacing:1px;opacity:.75;position:relative;z-index:1;margin-right:2px}
-.signature .sig-rest{color:var(--muted);position:relative;z-index:1;
-  font-weight:500;letter-spacing:1.5px}
+  letter-spacing:1px;opacity:.65;margin-right:2px}
+.signature .sig-rest{color:var(--muted);font-weight:500;letter-spacing:1.5px}
 .signature .sig-cap{color:var(--primary);font-weight:900;font-size:12px;
-  text-shadow:0 0 5px rgba(var(--primary-rgb),.45);
-  letter-spacing:1.5px;position:relative;z-index:1}
+  text-shadow:0 0 6px rgba(var(--primary-rgb),.5);letter-spacing:1.5px}
 
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;
   justify-content:center;background:rgba(2,4,10,.85);backdrop-filter:blur(8px);padding:20px}
@@ -513,7 +489,7 @@ svg{display:block}
   .conn-text{display:none}
   .topbar{padding:10px 12px;padding-top:max(10px,var(--safe-top));gap:6px}
   .sound-wave{padding:0 2px}
-  .signature{font-size:10px;padding:12px 14px;letter-spacing:1px}
+  .signature{font-size:10px;letter-spacing:1px;padding:4px 0}
   .signature .sig-cap{font-size:11px;letter-spacing:1px}
   .signature .sig-pre{font-size:9px}
 }
@@ -535,7 +511,7 @@ svg{display:block}
   .main{padding-bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 8px)}
   .app::after{width:350px;height:350px;top:-140px;right:-140px}
   .app .orb-bl{width:280px;height:280px;bottom:-140px;left:-140px}
-  .signature{padding:10px 14px;font-size:10px;margin:10px 0 6px}
+  .signature{padding:4px 0;font-size:10px;margin:10px 0 6px}
 }
 
 @media (max-width:380px){
@@ -878,9 +854,9 @@ svg{display:block}
           การเชื่อมต่อ
         </div>
         <div style="font-size:11px;color:var(--muted);line-height:1.7">
-          <p style="margin-bottom:6px">📡 <b style="color:var(--primary)">Remote</b>: เปิด server.js แล้วเปิดหน้านี้จากมือถือผ่าน QR</p>
-          <p style="margin-bottom:6px">📺 <b style="color:var(--primary)">TV</b>: กดปุ่ม TV ด้านบน → F11 (เสียงออกที่ Control)</p>
-          <p>🔗 <b style="color:var(--primary)">Sync</b>: BroadcastChannel + WebSocket</p>
+          <p style="margin-bottom:6px">🌐 <b style="color:var(--primary)">GitHub Pages</b>: Sync ผ่าน BroadcastChannel</p>
+          <p style="margin-bottom:6px">📺 <b style="color:var(--primary)">TV</b>: กดปุ่ม TV ด้านบน → F11</p>
+          <p style="color:var(--gold)">💡 ใช้ Chrome เดียวกัน + เครื่องเดียวกัน</p>
         </div>
       </div>
 
@@ -904,11 +880,11 @@ svg{display:block}
 
 <div class="modal" id="qrModal">
   <div class="modal-card">
-    <h3>📱 REMOTE CONTROL</h3>
+    <h3>🌐 GitHub Pages</h3>
     <img id="qrImg" alt="QR">
-    <p>สแกน QR เพื่อควบคุมจากมือถือ</p>
+    <p>สแกน QR เพื่อเปิด Control บนมือถือ</p>
     <div class="url" id="qrUrl">—</div>
-    <p>ต้องเปิด server.js และเข้าถึงผ่าน Wi-Fi เดียวกัน</p>
+    <p style="color:var(--gold)">⚠️ มือถือ sync ไม่ได้ (คนละเครื่อง)<br>ใช้ได้เฉพาะดู UI</p>
     <button onclick="document.getElementById('qrModal').classList.remove('show')">ปิด</button>
   </div>
 </div>
@@ -942,7 +918,6 @@ const ANNOUNCE_TEXTS = {
 const DEFAULT_STATE = {
   settings:{
     name:'Noor Queue', startNumber:0, theme:'cyan',
-    audioOwner:'control',
     logoData:null,
     autoCallEnabled:false, autoCallInterval:60, autoCallCount:1,
     autoCallRounds:0, autoCallCurrentRound:0,
@@ -967,14 +942,11 @@ const sleepResolvers = new Map();
 let quickRunning = false;
 let quickBatchId = 0;
 
-const STORAGE_KEY = 'noor-queue-state-v11';
-const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue') : null;
-let ws = null, wsConnected = false;
-
-/* 🔒 AUDIO OWNERSHIP — Control = true, TV = false */
-function isAudioOwner(){
-  return true; // Control เป็นเจ้าของเสียงเสมอ
-}
+// ============================================================
+//  GitHub Pages: BroadcastChannel + localStorage ONLY
+// ============================================================
+const STORAGE_KEY = 'noor-queue-gh-v10';
+const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue-gh') : null;
 
 function loadState(){
   try{
@@ -984,9 +956,8 @@ function loadState(){
 }
 function saveState(broadcast = true){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-  if(broadcast){
-    if(channel) try{ channel.postMessage({type:'state', state}); }catch(e){}
-    if(ws && wsConnected) try{ ws.send(JSON.stringify({type:'state', state})); }catch(e){}
+  if(broadcast && channel){
+    try{ channel.postMessage({type:'state', state}); }catch(e){}
   }
 }
 function deepMerge(target, src){
@@ -1010,35 +981,19 @@ if(channel){
   };
 }
 
+// 🔑 GitHub Pages: no WebSocket — use BroadcastChannel only
 function connectWS(){
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const host = location.hostname || 'localhost';
-  try{
-    ws = new WebSocket(`${proto}://${host}:8765`);
-    ws.onopen = () => {
-      wsConnected = true; setConnStatus(true);
-      try{ ws.send(JSON.stringify({type:'state', state})); }catch(e){}
-    };
-    ws.onmessage = (e) => {
-      try{
-        const msg = JSON.parse(e.data);
-        if(msg.type === 'state'){
-          state = deepMerge(state, msg.state);
-          applyTheme(state.settings.theme);
-          renderAll();
-          updateAutoCallFromState();
-        }
-      }catch(err){}
-    };
-    ws.onclose = () => { wsConnected = false; setConnStatus(false); setTimeout(connectWS, 3000); };
-    ws.onerror = () => { wsConnected = false; setConnStatus(false); };
-  }catch(e){ setConnStatus(false); }
+  if(channel){
+    setConnStatus(true);
+  } else {
+    setConnStatus(false);
+  }
 }
 function setConnStatus(on){
   const dot = document.getElementById('connDot');
   const txt = document.getElementById('connText');
   if(dot) dot.classList.toggle('on', on);
-  if(txt) txt.textContent = on ? 'REMOTE ONLINE' : 'OFFLINE';
+  if(txt) txt.textContent = on ? 'SYNC ACTIVE' : 'OFFLINE';
 }
 function applyTheme(theme){ document.documentElement.setAttribute('data-theme', theme || 'cyan'); }
 
@@ -1139,7 +1094,6 @@ function checkPrayerReminder(){
   }
 }
 function triggerPrayerReminder(prayer, minutes){
-  if(!isAudioOwner()) return;
   ensureAudio();
   const lang = state.settings.language;
   let text;
@@ -1175,7 +1129,6 @@ function vibrate(pattern){
   if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} }
 }
 function playChime(){
-  if(!isAudioOwner()) return; // 🔒 TV จะไม่เล่น
   if(state.settings.muted) return;
   const ctx = ensureAudio(); if(!ctx) return;
   const vol = state.settings.volume, now = ctx.currentTime;
@@ -1203,7 +1156,6 @@ const speechQueue = [];
 let speechBusy = false;
 
 function cancelAllSpeech(){
-  if(!isAudioOwner()) return;
   speechQueue.length = 0;
   if('speechSynthesis' in window) try{ speechSynthesis.cancel(); }catch(e){}
   for(const fn of [...activeSpeechResolvers]){
@@ -1217,9 +1169,6 @@ function speakQueue(num){ return enqueueSpeech({ type:'queue', num }); }
 function speakMessage(text){ return enqueueSpeech({ type:'text', text }); }
 function enqueueSpeech(item){
   return new Promise(resolve => {
-    if(!isAudioOwner()){
-      resolve(); return;
-    }
     if(state.settings.muted || !state.settings.voiceEnabled || !('speechSynthesis' in window)){
       resolve(); return;
     }
@@ -1308,7 +1257,6 @@ function incrementQueue(vip = false, opts = {}){
   return num;
 }
 function callNext(){
-  if(!isAudioOwner()) return;
   ensureAudio();
   const num = incrementQueue(false);
   flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
@@ -1317,7 +1265,6 @@ function callNext(){
   showToast(`เรียกคิว ${fmtNum(num)}`);
 }
 function callVip(){
-  if(!isAudioOwner()) return;
   ensureAudio();
   const num = incrementQueue(true);
   flashScreen(); vibrate([100, 50, 100, 50, 100]); flashSoundWave(4000);
@@ -1326,7 +1273,6 @@ function callVip(){
   showToast(`⭐ เรียกคิวพิเศษ ${fmtNum(num)}`);
 }
 function recall(){
-  if(!isAudioOwner()) return;
   if(!state.queue.called){ showToast('ยังไม่มีคิวที่เรียก'); return; }
   ensureAudio();
   state.callSeq = (state.callSeq || 0) + 1;
@@ -1388,7 +1334,6 @@ function cancelSleeps(){
 
 /* QUICK ACTIONS */
 async function quickAction(count){
-  if(!isAudioOwner()) return;
   if(quickRunning){ showToast('Quick Action กำลังทำงาน'); return; }
   count = Math.max(1, Math.min(50, count));
   quickRunning = true;
@@ -1440,7 +1385,6 @@ function updateQuickProgress(current, total, num){
 
 /* ANNOUNCEMENTS */
 async function announce(key){
-  if(!isAudioOwner()) return;
   ensureAudio();
   const text = ANNOUNCE_TEXTS[key]?.[state.settings.language] || ANNOUNCE_TEXTS[key]?.th || '';
   if(!text) return;
@@ -1473,7 +1417,6 @@ function stopAutoCallLocal(){
   renderAutoStatus();
 }
 function startAutoCall(){
-  if(!isAudioOwner()) return;
   batchId++;
   const myBatchId = batchId;
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
@@ -1637,7 +1580,6 @@ function renderHistory(){
 }
 function replayCall(num){
   if(isNaN(num)) return;
-  if(!isAudioOwner()) return;
   ensureAudio();
   flashSoundWave(3000);
   if(state.settings.chimeEnabled) playChime();
@@ -1714,7 +1656,8 @@ function showToast(msg){
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function showQR(){
-  const url = `${location.protocol}//${location.hostname}:${location.port||80}/control.html`;
+  // GitHub Pages: URL คือ URL ปัจจุบัน
+  const url = location.href.split('?')[0];
   document.getElementById('qrUrl').textContent = url;
   document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
   document.getElementById('qrModal').classList.add('show');
@@ -1770,9 +1713,12 @@ function bindEvents(){
     showToast(state.settings.muted ? 'ปิดเสียงแล้ว' : 'เปิดเสียงแล้ว');
   };
   document.getElementById('btnQR').onclick = showQR;
+
+  // 🔑 GitHub Pages: เปิด tv.html
   document.getElementById('btnTV').onclick = () => {
-    window.open(location.pathname.replace('control.html','tv.html') + '?mode=tv', '_blank', 'width=1600,height=900');
+    window.open('./tv.html', '_blank', 'width=1600,height=900');
   };
+
   document.querySelectorAll('.quick-btn').forEach(btn => {
     btn.onclick = () => quickAction(parseInt(btn.dataset.count));
   });
@@ -1911,7 +1857,6 @@ function init(){
   if(typeof state.callEventNum !== 'number') state.callEventNum = -1;
   if(typeof state.announceSeq !== 'number') state.announceSeq = 0;
   if(typeof state.settings.quickDelay !== 'number') state.settings.quickDelay = 1;
-  if(typeof state.settings.audioOwner !== 'string') state.settings.audioOwner = 'control';
   if(!state.queue.called && state.queue.current < state.settings.startNumber - 1){
     state.queue.current = state.settings.startNumber - 1;
   }
