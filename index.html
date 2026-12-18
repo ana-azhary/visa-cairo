@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="th" data-theme="cyan">
+ html>
+<html<!DOCTYPE lang="th" data-theme="cyan">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -8,7 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Noor Queue — Control</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Tajawal:wght@400;700;900&family=Kanit:wght@400;600;700;900&family=Prompt:wght@400;600;700;900&family=Sarabun:wght@400;600;700&family=Mitr:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Roboto:wght@400;700;900&family=Noto+Sans+Thai:wght@400;700;900&family=Inter:wght@400;700;900&family=Poppins:wght@400;700;900&family=Montserrat:wght@400;700;900&family=Oswald:wght@400;700&family=Bebas+Neue&family=Righteous&family=Audiowide&family=Exo+2:wght@400;700;900&family=Michroma&family=Russo+One&family=Press+Start+2P&family=Share+Tech+Mono&family=Chakra+Petch:wght@400;700&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Fira+Code:wght@400;700&family=Source+Code+Pro:wght@400;700&family=Anton&family=Bungee&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05070d; --panel:#0c1424;
@@ -26,15 +28,13 @@
 [data-theme="green"]{--primary-rgb:34,197,94;--primary-dim:#15803d;--accent-rgb:74,222,128;}
 [data-theme="pink"]{--primary-rgb:236,72,153;--primary-dim:#be185d;--accent-rgb:244,114,182;}
 [data-theme="yellow"]{--primary-rgb:234,179,8;--primary-dim:#a16207;--accent-rgb:250,204,21;}
-
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{font-family:'Rajdhani','Tajawal',sans-serif;background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;position:fixed;inset:0}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
-input,select{font-family:inherit;color:var(--text);font-size:16px}
+input,select,textarea{font-family:inherit;color:var(--text);font-size:16px}
 svg{display:block}
-
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh;width:100%;
   position:relative;overflow:hidden;
   background:radial-gradient(1200px 600px at 10% -10%,rgba(var(--primary-rgb),.08),transparent 60%),
@@ -61,7 +61,6 @@ svg{display:block}
   border-bottom:1px solid var(--border);backdrop-filter:blur(12px);
   z-index:5;flex-shrink:0;position:relative}
 .brand{display:flex;align-items:center;gap:8px;font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:1px}
-
 .brand-logo{position:relative;width:34px;height:34px;border-radius:50%;
   flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .brand-logo svg{width:22px;height:22px;color:var(--primary);
@@ -72,12 +71,10 @@ svg{display:block}
   box-shadow:0 0 15px rgba(var(--primary-rgb),.5);display:none}
 .brand-logo.has-image img{display:block}
 .brand-logo.has-image svg{display:none}
-
 .brand-logo .logo-ring{position:absolute;inset:-4px;border-radius:50%;
   border:1.5px solid transparent;border-top-color:var(--primary);
   border-right-color:var(--accent);animation:ringRotate 3s linear infinite;
-  pointer-events:none;z-index:1;
-  filter:drop-shadow(0 0 4px var(--primary))}
+  pointer-events:none;z-index:1;filter:drop-shadow(0 0 4px var(--primary))}
 .brand-logo .logo-orbit{position:absolute;inset:-4px;border-radius:50%;
   pointer-events:none;z-index:1;animation:ringRotate 5s linear infinite}
 .brand-logo .logo-orbit::after{content:'';position:absolute;top:-2px;left:50%;
@@ -86,7 +83,6 @@ svg{display:block}
 @keyframes ringRotate{to{transform:rotate(360deg)}}
 @keyframes brandGlow{0%,100%{filter:drop-shadow(0 0 8px var(--primary))}
   50%{filter:drop-shadow(0 0 15px var(--primary)) drop-shadow(0 0 25px var(--primary))}}
-
 .brand .name{font-size:14px;
   background:linear-gradient(90deg,var(--primary),var(--accent),var(--primary));
   background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -115,7 +111,7 @@ svg{display:block}
 .sound-wave.active span:nth-child(5){animation-delay:.4s}
 @keyframes wave{0%,100%{height:4px}50%{height:16px}}
 
-.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;gap:14px;
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 380px;gap:14px;
   padding:14px;overflow:hidden;position:relative;z-index:1}
 .main{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;min-height:0;padding-right:4px;padding-bottom:4px}
@@ -219,7 +215,6 @@ svg{display:block}
   border-color:var(--accent);box-shadow:0 0 25px rgba(var(--accent-rgb),.6);opacity:1}
 @keyframes quickPulse{0%,100%{transform:scale(1);text-shadow:0 0 15px rgba(var(--accent-rgb),.6)}
   50%{transform:scale(1.15);text-shadow:0 0 25px var(--accent),0 0 40px var(--accent)}}
-
 .quick-progress{display:none;align-items:center;gap:8px;margin-top:10px;
   padding:8px 12px;border-radius:10px;
   background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.3);
@@ -382,6 +377,19 @@ svg{display:block}
 .logo-btn.danger{color:var(--red);border-color:rgba(239,68,68,.3);
   background:rgba(239,68,68,.08)}
 .logo-btn.danger:hover{background:rgba(239,68,68,.18)}
+.logo-btn.random-btn{
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.25),rgba(var(--primary-rgb),.15));
+  border-color:var(--accent);color:var(--accent);font-weight:700;
+  padding:10px 12px;font-size:13px;letter-spacing:.5px;
+  box-shadow:0 0 15px rgba(var(--accent-rgb),.25);
+  transition:all .2s;
+}
+.logo-btn.random-btn:hover{
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.4),rgba(var(--primary-rgb),.25));
+  border-color:var(--accent);transform:translateY(-1px);
+  box-shadow:0 4px 20px rgba(var(--accent-rgb),.5);
+}
+.logo-btn.random-btn:active{transform:scale(.97)}
 
 .history-list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
 .history-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:6px;
@@ -396,15 +404,174 @@ svg{display:block}
 .history-item .hist-play{color:var(--primary);margin-left:6px;opacity:.7;
   transition:opacity .15s;flex-shrink:0}
 
-.signature{display:flex;align-items:baseline;justify-content:center;gap:0;
-  margin:16px 0 8px;padding:6px 0;font-family:'Orbitron',sans-serif;
-  font-size:11px;letter-spacing:1.5px;line-height:1;font-weight:600;
-  white-space:nowrap;text-align:center;flex-shrink:0}
+.signature{position:relative;margin:16px 0 8px;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(var(--primary-rgb),.05),rgba(var(--accent-rgb),.03));
+  border:1px solid var(--border);box-shadow:0 0 15px rgba(var(--primary-rgb),.08);
+  overflow:hidden;flex-shrink:0;display:flex;align-items:baseline;justify-content:center;
+  gap:0;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:1.5px;
+  line-height:1;font-weight:600;white-space:nowrap;text-align:center}
+.signature::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.12),transparent);
+  animation:scanHero 5s ease-in-out infinite;pointer-events:none}
 .signature .sig-pre{color:var(--muted);font-weight:400;font-size:10px;
-  letter-spacing:1px;opacity:.65;margin-right:2px}
-.signature .sig-rest{color:var(--muted);font-weight:500;letter-spacing:1.5px}
+  letter-spacing:1px;opacity:.75;position:relative;z-index:1;margin-right:2px}
+.signature .sig-rest{color:var(--muted);position:relative;z-index:1;
+  font-weight:500;letter-spacing:1.5px}
 .signature .sig-cap{color:var(--primary);font-weight:900;font-size:12px;
-  text-shadow:0 0 6px rgba(var(--primary-rgb),.5);letter-spacing:1.5px}
+  text-shadow:0 0 5px rgba(var(--primary-rgb),.45);
+  letter-spacing:1.5px;position:relative;z-index:1}
+
+.tv-sec{padding:10px 0}
+.tv-sec + .tv-sec{border-top:1px dashed var(--border);padding-top:12px;margin-top:4px}
+.tv-sec-title{font-size:10px;font-weight:700;color:var(--accent);
+  letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;
+  display:flex;align-items:center;gap:5px}
+.tv-textarea{width:100%;padding:8px 10px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  color:var(--text);font-size:12px;resize:vertical;
+  font-family:inherit;min-height:56px;outline:none;
+  transition:border-color .2s,box-shadow .2s;line-height:1.4}
+.tv-textarea:focus{border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
+.tv-textarea::placeholder{color:var(--muted);opacity:.6}
+.tv-slider-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.tv-slider-row label{flex:1;color:var(--muted);min-width:0}
+.tv-slider-row input[type=range]{width:100px;flex-shrink:0;accent-color:var(--primary);
+  height:4px}
+.tv-slider-val{font-family:'Orbitron',sans-serif;font-size:10px;
+  color:var(--primary);min-width:38px;text-align:right;flex-shrink:0;font-weight:700}
+.tv-toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.tv-toggle-row label{flex:1;color:var(--muted);min-width:0}
+.tv-toggle-row .toggle{width:38px;height:22px}
+.tv-toggle-row .toggle::after{width:16px;height:16px;top:2px;left:2px}
+.tv-toggle-row .toggle.on::after{left:18px}
+.tv-input-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.tv-input-row label{font-size:11px;color:var(--muted)}
+.tv-input-row input[type=text]{width:100%;padding:8px 10px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  color:var(--text);font-size:12px;outline:none;
+  transition:border-color .2s,box-shadow .2s}
+.tv-input-row input[type=text]:focus{border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
+.tv-input-row input[type=text]::placeholder{color:var(--muted);opacity:.6}
+.tv-select{width:100%;padding:8px 10px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  color:var(--text);font-size:12px;outline:none;cursor:pointer;
+  transition:border-color .2s,box-shadow .2s}
+.tv-select:focus{border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
+.tv-select optgroup{background:#0a0f1c;color:var(--muted);font-weight:600}
+.tv-select option{background:#0a0f1c;color:var(--text);font-family:inherit;padding:6px}
+
+/* NEW: Auto-cycle toggle button */
+.cycle-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.15),rgba(var(--primary-rgb),.1));
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all .2s;margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.cycle-btn::before{
+  content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.2),transparent);
+  transition:left .6s;
+}
+.cycle-btn:hover::before{left:100%}
+.cycle-btn:hover{border-color:var(--border-hot);transform:translateY(-1px);
+  box-shadow:0 6px 20px rgba(var(--accent-rgb),.25)}
+.cycle-btn.active{
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.35),rgba(var(--primary-rgb),.25));
+  border-color:var(--accent);
+  box-shadow:0 0 20px rgba(var(--accent-rgb),.5);
+}
+.cycle-btn .cycle-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(var(--accent-rgb),.2);
+  color:var(--accent);font-size:18px;flex-shrink:0;
+  transition:transform .3s;
+}
+.cycle-btn.active .cycle-icon{
+  background:var(--accent);color:#02040a;
+  animation:spin 3s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cycle-btn .cycle-info{flex:1;min-width:0}
+.cycle-btn .cycle-title{
+  font-size:13px;font-weight:700;color:var(--text);
+  letter-spacing:.5px;margin-bottom:2px;
+}
+.cycle-btn .cycle-desc{
+  font-size:10px;color:var(--muted);line-height:1.3;
+}
+.cycle-btn .cycle-state{
+  padding:4px 10px;border-radius:99px;
+  font-family:'Orbitron',sans-serif;font-size:9px;
+  font-weight:700;letter-spacing:1px;
+  background:rgba(var(--muted),.2);color:var(--muted);
+  flex-shrink:0;
+}
+.cycle-btn.active .cycle-state{
+  background:rgba(var(--accent-rgb),.3);color:var(--accent);
+}
+
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:4px}
+.mode-grid.wide{grid-template-columns:repeat(3,1fr);gap:6px}
+.mode-btn{padding:12px 8px;border-radius:10px;
+  background:rgba(var(--primary-rgb),.06);
+  border:1.5px solid var(--border);font-size:11px;font-weight:600;
+  transition:.15s;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:5px;color:var(--text);position:relative;overflow:hidden}
+.mode-grid.wide .mode-btn{padding:8px 4px;font-size:10px;gap:4px}
+.mode-btn:hover{background:rgba(var(--primary-rgb),.12);border-color:var(--border-hot);transform:translateY(-1px)}
+.mode-btn.active{background:linear-gradient(135deg,rgba(var(--primary-rgb),.25),rgba(var(--accent-rgb),.15));
+  border-color:var(--primary);box-shadow:0 0 15px rgba(var(--primary-rgb),.3)}
+.mode-btn .mode-preview{width:32px;height:32px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900}
+.mode-grid.wide .mode-btn .mode-preview{width:26px;height:26px;font-size:14px}
+.mode-btn .mode-preview.scifi{background:linear-gradient(135deg,#00e5ff,#a855f7);color:#fff;text-shadow:0 0 10px #fff}
+.mode-btn .mode-preview.classic{background:linear-gradient(135deg,#111,#333);color:#f5f5f5;border:1px solid #888;font-family:Georgia,serif;font-style:italic}
+.mode-btn .mode-preview.islamic{background:linear-gradient(135deg,#d4af37,#10b981);color:#0a0f1c}
+.mode-btn .mode-preview.minimal{background:#0a0a0a;color:#fff;border:1px solid #555}
+.mode-btn .mode-preview.bg-stars{background:linear-gradient(135deg,#000428,#004e92);color:#fff}
+.mode-btn .mode-preview.bg-gradient{background:linear-gradient(135deg,#00e5ff,#a855f7,#ff2d95);color:#fff}
+.mode-btn .mode-preview.bg-image{background:linear-gradient(135deg,#1e293b,#475569);color:#fff}
+.mode-btn .mode-preview.bg-solid{background:#0a0f1c;color:#00e5ff;border:1px solid #333}
+.mode-btn .mode-preview.bg-pattern{background:repeating-linear-gradient(45deg,#d4af37 0 6px,#0a0f1c 6px 12px);color:#fff}
+.mode-btn .mode-preview.bg-scientific{
+  background:linear-gradient(rgba(0,200,255,.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,.3) 1px, transparent 1px), #050912;
+  background-size: 6px 6px, 6px 6px, auto;}
+.mode-btn .mode-preview.bg-islamic{
+  background:radial-gradient(circle at 30% 30%, #d4af37 0%, transparent 40%),
+    radial-gradient(circle at 70% 70%, #10b981 0%, transparent 40%), #0a0f14;}
+.mode-btn .mode-preview.bg-cartoon{
+  background:radial-gradient(circle at 20% 20%, #ff6b9d 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, #ffd93d 0%, transparent 50%),
+    radial-gradient(circle at 30% 80%, #6bcbff 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, #a78bfa 0%, transparent 50%), #1e1b4b;}
+.mode-btn .mode-preview.bg-black{background:#000;color:#fff;border:1px solid #333}
+.mode-btn .mode-preview.bg-white{background:#f5f5f5;color:#000;border:1px solid #ccc}
+.mode-btn .mode-preview.bg-sepia{background:linear-gradient(135deg, #2a1a0a, #3d2314, #8b5a2b);color:#f5deb3;}
+.mode-btn .mode-name{text-align:center;line-height:1.2}
+
+.color-picker-row{display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);margin-bottom:8px}
+.color-picker-row label{flex:1;color:var(--muted);font-size:12px}
+.color-picker-row input[type=color]{width:48px;height:32px;border:none;
+  background:none;cursor:pointer;border-radius:6px;padding:0}
+.color-picker-row input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.color-picker-row input[type=color]::-webkit-color-swatch{border:1px solid var(--border);border-radius:6px}
+.bg-preview-box{margin-top:8px;padding:8px;border-radius:8px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  display:flex;align-items:center;gap:10px}
+.bg-preview-thumb{width:60px;height:60px;border-radius:8px;
+  background-size:cover;background-position:center;
+  border:1px solid var(--border);flex-shrink:0}
+.bg-preview-info{flex:1;font-size:11px;color:var(--muted);line-height:1.4}
 
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;
   justify-content:center;background:rgba(2,4,10,.85);backdrop-filter:blur(8px);padding:20px}
@@ -412,8 +579,7 @@ svg{display:block}
 .modal-card{background:linear-gradient(160deg,rgba(12,20,36,.95),rgba(8,14,26,.9));
   border:1px solid var(--border-hot);border-radius:20px;padding:24px;
   max-width:400px;width:100%;text-align:center;
-  box-shadow:0 0 60px rgba(var(--primary-rgb),.3);
-  animation:cardIn .3s ease backwards}
+  box-shadow:0 0 60px rgba(var(--primary-rgb),.3);animation:cardIn .3s ease backwards}
 .modal-card h3{font-family:'Orbitron',sans-serif;font-size:16px;color:var(--primary);
   margin-bottom:14px;letter-spacing:2px}
 .modal-card img{width:240px;height:240px;margin:0 auto 14px;border-radius:12px;
@@ -433,13 +599,11 @@ svg{display:block}
   box-shadow:0 0 30px rgba(var(--primary-rgb),.3);backdrop-filter:blur(12px);
   pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
-
 .flash-overlay{position:fixed;inset:0;pointer-events:none;
   background:radial-gradient(circle at center,rgba(var(--primary-rgb),.4),transparent 70%);
   opacity:0;z-index:90}
 .flash-overlay.flash{animation:flashScreen .7s ease}
 @keyframes flashScreen{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-
 .mobile-tab{display:none}
 .side-close{display:none}
 
@@ -489,11 +653,10 @@ svg{display:block}
   .conn-text{display:none}
   .topbar{padding:10px 12px;padding-top:max(10px,var(--safe-top));gap:6px}
   .sound-wave{padding:0 2px}
-  .signature{font-size:10px;letter-spacing:1px;padding:4px 0}
+  .signature{padding:10px 14px;font-size:10px;letter-spacing:1px;margin:12px 0 6px}
   .signature .sig-cap{font-size:11px;letter-spacing:1px}
   .signature .sig-pre{font-size:9px}
 }
-
 @media (max-width:900px) and (orientation:landscape){
   .topbar{padding:6px 12px;padding-top:max(6px,var(--safe-top))}
   .body{padding:8px;gap:8px}
@@ -511,9 +674,8 @@ svg{display:block}
   .main{padding-bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 8px)}
   .app::after{width:350px;height:350px;top:-140px;right:-140px}
   .app .orb-bl{width:280px;height:280px;bottom:-140px;left:-140px}
-  .signature{padding:4px 0;font-size:10px;margin:10px 0 6px}
+  .signature{padding:8px 14px;font-size:10px;margin:8px 0 4px}
 }
-
 @media (max-width:380px){
   .hero-number{font-size:48px}
   .ctrl-btn{font-size:11px;padding:12px 6px;min-height:64px}
@@ -610,25 +772,16 @@ svg{display:block}
             <span>ปิดเสียง</span>
           </button>
         </div>
-
         <div class="quick-section">
           <div class="quick-label">
             <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Quick Actions · เรียกหลายคิวพร้อมกัน
           </div>
           <div class="quick-grid">
-            <button class="quick-btn" data-count="1">
-              <span class="qn">1</span><span class="ql">คิว</span>
-            </button>
-            <button class="quick-btn" data-count="2">
-              <span class="qn">2</span><span class="ql">คิว</span>
-            </button>
-            <button class="quick-btn" data-count="3">
-              <span class="qn">3</span><span class="ql">คิว</span>
-            </button>
-            <button class="quick-btn" data-count="5">
-              <span class="qn">5</span><span class="ql">คิว</span>
-            </button>
+            <button class="quick-btn" data-count="1"><span class="qn">1</span><span class="ql">คิว</span></button>
+            <button class="quick-btn" data-count="2"><span class="qn">2</span><span class="ql">คิว</span></button>
+            <button class="quick-btn" data-count="3"><span class="qn">3</span><span class="ql">คิว</span></button>
+            <button class="quick-btn" data-count="5"><span class="qn">5</span><span class="ql">คิว</span></button>
           </div>
           <div class="quick-progress" id="quickProgress">
             <span class="quick-progress-text" id="quickProgressText">0/0</span>
@@ -662,82 +815,54 @@ svg{display:block}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           เรียกคิวอัตโนมัติ
         </div>
-        <div class="auto-row">
-          <label>เปิดใช้งาน</label>
-          <div class="toggle" id="toggleAuto"></div>
-        </div>
+        <div class="auto-row"><label>เปิดใช้งาน</label><div class="toggle" id="toggleAuto"></div></div>
         <div class="auto-divider"></div>
-        <div class="auto-row">
-          <label>เรียกทุกๆ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>เรียกทุกๆ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpInterval" min="5" max="3600" value="60" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">วินาที</span>
         </div>
-        <div class="auto-row">
-          <label>ครั้งละ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>ครั้งละ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpCount" min="1" max="50" value="1" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">คิว (≤50)</span>
         </div>
-        <div class="auto-row">
-          <label>จำนวนรอบ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>จำนวนรอบ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpRounds" min="0" max="999" value="0" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">รอบ (0=∞)</span>
         </div>
         <div class="auto-divider"></div>
-        <div class="auto-row">
-          <label>เรียกซ้ำ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>เรียกซ้ำ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpRepeat" min="1" max="5" value="1" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">รอบ (≤5)</span>
         </div>
-        <div class="auto-row">
-          <label>เว้นระหว่างคิว</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>เว้นระหว่างคิว</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpSeqDelay" min="1" max="60" value="5" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">วินาที</span>
         </div>
-        <div class="auto-row">
-          <label>เว้นระหว่างซ้ำ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>เว้นระหว่างซ้ำ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpRepDelay" min="1" max="30" value="3" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">วินาที</span>
         </div>
-        <div class="auto-row">
-          <label>Quick: เว้นหลังพูดจบ</label>
-          <div class="num-input">
-            <button type="button" class="num-btn dec">−</button>
+        <div class="auto-row"><label>Quick: เว้นหลังพูดจบ</label>
+          <div class="num-input"><button type="button" class="num-btn dec">−</button>
             <input type="number" id="inpQuickDelay" min="0" max="30" value="1" inputmode="numeric">
-            <button type="button" class="num-btn inc">+</button>
-          </div>
+            <button type="button" class="num-btn inc">+</button></div>
           <span class="unit">วินาที</span>
         </div>
         <div class="auto-status" id="autoStatus">
           <div class="conn-dot" style="width:6px;height:6px"></div>
           <span id="autoStatusText">ปิดอยู่</span>
-        </div>
-        <div class="auto-hint">
-          💡 ระบบจะรอเสียงพูดจบก่อน แล้วเว้นตามวินาทีที่ตั้ง<br>
-          💡 กดซ้ำ/กดเร็ว ระบบจัดคิวให้อัตโนมัติ — ไม่มีเสียงทับ
         </div>
       </div>
 
@@ -778,7 +903,6 @@ svg{display:block}
           <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;color:var(--gold);position:relative;z-index:1" id="prayerNextTime">—</div>
         </div>
         <div class="prayer-list" id="prayerList"></div>
-
         <div class="prayer-reminder-box">
           <div class="auto-row">
             <label style="color:var(--gold);font-weight:600">🔔 เตือนก่อนละหมาด</label>
@@ -786,12 +910,356 @@ svg{display:block}
           </div>
           <div class="auto-row" style="margin-bottom:0">
             <label>เตือนล่วงหน้า</label>
-            <div class="num-input">
-              <button type="button" class="num-btn dec">−</button>
+            <div class="num-input"><button type="button" class="num-btn dec">−</button>
               <input type="number" id="inpPrayerReminder" min="1" max="60" value="20" inputmode="numeric">
-              <button type="button" class="num-btn inc">+</button>
-            </div>
+              <button type="button" class="num-btn inc">+</button></div>
             <span class="unit">นาที</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TV DISPLAY SETTINGS -->
+      <div class="card" id="tvSettingsCard">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          📺 จอทีวี · TV Display
+        </div>
+
+        <!-- AUTO-CYCLE TOGGLE -->
+        <div class="tv-sec" style="padding-top:0">
+          <div class="tv-sec-title">🎲 เอฟเฟคอัตโนมัติ</div>
+          <div class="cycle-btn" id="btnAutoCycle">
+            <div class="cycle-icon">🎲</div>
+            <div class="cycle-info">
+              <div class="cycle-title">สลับเอฟเฟคอัตโนมัติทุกคิว</div>
+              <div class="cycle-desc">ทุกครั้งที่เรียกคิว จะสุ่มเอฟเฟคใหม่ (50 แบบ ไม่ซ้ำ)</div>
+            </div>
+            <div class="cycle-state" id="cycleStateLabel">OFF</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="logo-btn random-btn" id="btnRandomAnim">🎲 สุ่มอนิเมชัน (ไม่ซ้ำ)</button>
+            <button class="logo-btn random-btn" id="btnRandomAll">🎲 สุ่มทุกอย่าง (mode + BG + anim + font)</button>
+          </div>
+        </div>
+
+        <div class="tv-sec">
+          <div class="tv-sec-title">🎨 โหมดการแสดงผล</div>
+          <div class="mode-grid" id="displayModeGrid">
+            <button class="mode-btn active" data-mode="scifi">
+              <span class="mode-preview scifi">✦</span>
+              <span class="mode-name">Sci-Fi</span>
+            </button>
+            <button class="mode-btn" data-mode="classic">
+              <span class="mode-preview classic">A</span>
+              <span class="mode-name">Classic B&W</span>
+            </button>
+            <button class="mode-btn" data-mode="islamic">
+              <span class="mode-preview islamic">☪</span>
+              <span class="mode-name">Islamic</span>
+            </button>
+            <button class="mode-btn" data-mode="minimal">
+              <span class="mode-preview minimal">▢</span>
+              <span class="mode-name">Minimal</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tv-sec">
+          <div class="tv-sec-title">🖼️ พื้นหลัง</div>
+          <div class="mode-grid wide" id="bgModeGrid">
+            <button class="mode-btn active" data-bgmode="stars">
+              <span class="mode-preview bg-stars">✨</span><span class="mode-name">Stars</span>
+            </button>
+            <button class="mode-btn" data-bgmode="gradient">
+              <span class="mode-preview bg-gradient">◐</span><span class="mode-name">Gradient</span>
+            </button>
+            <button class="mode-btn" data-bgmode="image">
+              <span class="mode-preview bg-image">🖼️</span><span class="mode-name">Image</span>
+            </button>
+            <button class="mode-btn" data-bgmode="solid">
+              <span class="mode-preview bg-solid">■</span><span class="mode-name">Solid</span>
+            </button>
+            <button class="mode-btn" data-bgmode="pattern">
+              <span class="mode-preview bg-pattern">◈</span><span class="mode-name">Pattern</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-scientific">
+              <span class="mode-preview bg-scientific"></span><span class="mode-name">Scientific</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-islamic">
+              <span class="mode-preview bg-islamic"></span><span class="mode-name">Islamic</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-cartoon">
+              <span class="mode-preview bg-cartoon"></span><span class="mode-name">Cartoon</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-black">
+              <span class="mode-preview bg-black">■</span><span class="mode-name">Black</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-white">
+              <span class="mode-preview bg-white">□</span><span class="mode-name">White</span>
+            </button>
+            <button class="mode-btn" data-bgmode="preset-sepia">
+              <span class="mode-preview bg-sepia">◫</span><span class="mode-name">Sepia</span>
+            </button>
+          </div>
+          <div class="color-picker-row" id="bgColorRow" style="display:none">
+            <label>สีพื้นหลัง</label>
+            <input type="color" id="setBgColor" value="#0a0f1c">
+          </div>
+          <div class="bg-preview-box" id="bgImageRow" style="display:none">
+            <div class="bg-preview-thumb" id="bgPreviewThumb"></div>
+            <div class="bg-preview-info" id="bgPreviewInfo">ยังไม่มีรูป</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <button class="logo-btn" id="btnBgUpload">📷</button>
+              <button class="logo-btn danger" id="btnBgReset">🗑️</button>
+            </div>
+            <input type="file" id="bgFileInput" accept="image/*" style="display:none">
+          </div>
+        </div>
+
+        <!-- NUMBER ANIMATION (50 options) -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">✨ อนิเมชันตัวเลข (50 แบบ)</div>
+          <div class="tv-input-row">
+            <label>รูปแบบการเคลื่อนไหว</label>
+            <select class="tv-select" id="setNumAnim">
+              <optgroup label="⭐ แนะนำ (Top 5)">
+                <option value="pop">Pop (scale + rotate)</option>
+                <option value="flip">Flip (Y-axis 3D)</option>
+                <option value="zoomIn">Zoom In</option>
+                <option value="bounce">Bounce (elastic)</option>
+                <option value="glitch">Glitch (RGB split)</option>
+              </optgroup>
+              <optgroup label="🚀 3D Effects (ใหม่!)">
+                <option value="spin3D">Spin 3D (Y-axis 720°)</option>
+                <option value="flipX3D">Flip X 3D</option>
+                <option value="tumble3D">Tumble 3D (multi-axis)</option>
+                <option value="rotateIn3D">Rotate In 3D</option>
+                <option value="swing3D">Swing 3D (pendulum)</option>
+                <option value="rotateX360">Rotate X 360°</option>
+                <option value="rotateY720">Rotate Y 720°</option>
+                <option value="zoomFlip">Zoom + Flip 3D</option>
+                <option value="perspective">Perspective depth</option>
+                <option value="depth">Depth from far</option>
+                <option value="flipIn3D">Flip In 3D (X-axis)</option>
+              </optgroup>
+              <optgroup label="🎯 เคลื่อนที่">
+                <option value="slideDown">Slide from top</option>
+                <option value="slideUp">Slide from bottom</option>
+                <option value="slideLeft">Slide from right</option>
+                <option value="slideRight">Slide from left</option>
+                <option value="dropIn">Drop In (gravity)</option>
+                <option value="rollIn">Roll In (horizontal)</option>
+                <option value="cascade">Cascade (fall)</option>
+              </optgroup>
+              <optgroup label="🔄 หมุน">
+                <option value="fadeSpin">Fade + Spin</option>
+                <option value="rotate">Rotate 360°</option>
+                <option value="swing">Swing (pendulum)</option>
+              </optgroup>
+              <optgroup label="⚡ พลัง">
+                <option value="explode">Explode (burst)</option>
+                <option value="squeeze">Squeeze (elastic)</option>
+                <option value="shake">Shake (vibrate)</option>
+                <option value="flash">Flash (light burst)</option>
+                <option value="warp">Warp speed</option>
+                <option value="sonar">Sonar (ping)</option>
+                <option value="ripple">Ripple (wave)</option>
+                <option value="heartbeat">Heartbeat (pulse)</option>
+              </optgroup>
+              <optgroup label="🎭 พิเศษ">
+                <option value="skew">Skew (slant)</option>
+                <option value="matrix">Matrix (green rain)</option>
+                <option value="typewriter">Typewriter</option>
+                <option value="blur">Blur In</option>
+                <option value="holo">Hologram</option>
+                <option value="shimmer">Shimmer</option>
+                <option value="crystal">Crystal (focus)</option>
+                <option value="materialize">Materialize</option>
+                <option value="teleport">Teleport (beam)</option>
+                <option value="scramble">Scramble (jitter)</option>
+                <option value="glow">Glow Pulse</option>
+                <option value="zoomOut">Zoom Out</option>
+                <option value="zoomBounce">Zoom + Bounce</option>
+              </optgroup>
+              <optgroup label="🤸 กายกรรม">
+                <option value="wobble">Wobble</option>
+                <option value="jello">Jello</option>
+                <option value="rubberBand">Rubber Band</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- FONT FAMILY (30 fonts) -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">🔤 ฟอนต์ตัวเลข (30 แบบ)</div>
+          <div class="tv-input-row">
+            <label>ฟอนต์</label>
+            <select class="tv-select" id="setFontFamily">
+              <optgroup label="⭐ Sci-Fi / Futuristic">
+                <option value="Orbitron" selected>Orbitron</option>
+                <option value="Audiowide">Audiowide</option>
+                <option value="Righteous">Righteous</option>
+                <option value="Michroma">Michroma</option>
+                <option value="Russo One">Russo One</option>
+                <option value="Exo 2">Exo 2</option>
+                <option value="Chakra Petch">Chakra Petch</option>
+                <option value="Bungee">Bungee</option>
+              </optgroup>
+              <optgroup label="🇹🇭 ไทย">
+                <option value="Kanit">Kanit</option>
+                <option value="Prompt">Prompt</option>
+                <option value="Sarabun">Sarabun</option>
+                <option value="Mitr">Mitr</option>
+                <option value="IBM Plex Sans Thai">IBM Plex Sans Thai</option>
+                <option value="Noto Sans Thai">Noto Sans Thai</option>
+              </optgroup>
+              <optgroup label="🌐 Modern Sans">
+                <option value="Roboto">Roboto</option>
+                <option value="Inter">Inter</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Montserrat">Montserrat</option>
+                <option value="Oswald">Oswald</option>
+                <option value="Anton">Anton</option>
+                <option value="Bebas Neue">Bebas Neue</option>
+              </optgroup>
+              <optgroup label="💻 Monospace">
+                <option value="Share Tech Mono">Share Tech Mono</option>
+                <option value="Space Mono">Space Mono</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Fira Code">Fira Code</option>
+                <option value="Source Code Pro">Source Code Pro</option>
+                <option value="Press Start 2P">Press Start 2P (pixel)</option>
+              </optgroup>
+              <optgroup label="📖 อื่นๆ">
+                <option value="Rajdhani">Rajdhani</option>
+                <option value="Tajawal">Tajawal (Arabic)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- POSITION & SIZE CONTROLS -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">📐 ขนาดและตำแหน่ง</div>
+          <div class="tv-slider-row">
+            <label>ขนาดคิวปัจจุบัน</label>
+            <input type="range" id="setNumSize" min="12" max="28" step="0.5" value="19">
+            <span class="tv-slider-val" id="lblNumSize">19</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ขนาดคิวก่อนหน้า</label>
+            <input type="range" id="setPrevSize" min="2" max="6" step="0.2" value="3.4">
+            <span class="tv-slider-val" id="lblPrevSize">3.4</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ขนาดคิวถัดไป</label>
+            <input type="range" id="setNextSize" min="2" max="6" step="0.2" value="4.2">
+            <span class="tv-slider-val" id="lblNextSize">4.2</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ตำแหน่งคิวก่อน (Y)</label>
+            <input type="range" id="setPrevY" min="-15" max="15" step="1" value="0">
+            <span class="tv-slider-val" id="lblPrevY">0</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ตำแหน่งคิวถัดไป (Y)</label>
+            <input type="range" id="setNextY" min="-15" max="15" step="1" value="0">
+            <span class="tv-slider-val" id="lblNextY">0</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ตำแหน่งคิวปัจจุบัน (Y)</label>
+            <input type="range" id="setMainY" min="-15" max="15" step="1" value="0">
+            <span class="tv-slider-val" id="lblMainY">0</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ระยะห่างคิว</label>
+            <input type="range" id="setGap" min="0.5" max="4" step="0.1" value="1.2">
+            <span class="tv-slider-val" id="lblGap">1.2</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>เอียง 3D (prev/next)</label>
+            <input type="range" id="setTilt" min="0" max="45" step="1" value="28">
+            <span class="tv-slider-val" id="lblTilt">28°</span>
+          </div>
+        </div>
+
+        <!-- TICKER -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">📜 แถบข้อความวิ่ง</div>
+          <div class="tv-toggle-row"><label>แสดงแถบข้อความ</label><div class="toggle on" id="toggleTicker"></div></div>
+          <div class="tv-input-row">
+            <label>ข้อความ (เว้นว่าง = ใช้ค่าเริ่มต้น)</label>
+            <textarea class="tv-textarea" id="setTickerText" 
+              placeholder="ยินดีต้อนรับ · กรุณาเตรียมตัวเมื่อได้ยินเสียงเรียกคิว"></textarea>
+          </div>
+          <div class="tv-slider-row">
+            <label>ความเร็ว</label>
+            <input type="range" id="setTickerSpeed" min="10" max="120" step="5" value="30">
+            <span class="tv-slider-val" id="lblTickerSpeed">30s</span>
+          </div>
+          <div class="tv-slider-row">
+            <label>ขนาดตัวอักษร</label>
+            <input type="range" id="setTickerSize" min="1.5" max="4" step="0.1" value="2.7">
+            <span class="tv-slider-val" id="lblTickerSize">2.7</span>
+          </div>
+        </div>
+
+        <!-- CLOCK -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">🕐 นาฬิกา</div>
+          <div class="tv-toggle-row"><label>แสดงนาฬิกา</label><div class="toggle on" id="toggleClock"></div></div>
+          <div class="tv-toggle-row"><label>แสดงวินาที</label><div class="toggle on" id="toggleClockSeconds"></div></div>
+          <div class="tv-toggle-row"><label>แสดงวันที่</label><div class="toggle on" id="toggleClockDate"></div></div>
+          <div class="tv-toggle-row"><label>รูปแบบ 24 ชม.</label><div class="toggle on" id="toggleClock24h"></div></div>
+          <div class="tv-slider-row">
+            <label>ขนาดตัวอักษร</label>
+            <input type="range" id="setClockSize" min="4" max="12" step="0.5" value="7">
+            <span class="tv-slider-val" id="lblClockSize">7.0</span>
+          </div>
+        </div>
+
+        <!-- ANIMATIONS -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">⚡ อนิเมชันพื้นหลัง</div>
+          <div class="tv-slider-row">
+            <label>ความเร็ว</label>
+            <input type="range" id="setBgSpeed" min="0" max="3" step="0.1" value="1">
+            <span class="tv-slider-val" id="lblBgSpeed">1.0x</span>
+          </div>
+          <div class="tv-toggle-row"><label>ดาว (Stars)</label><div class="toggle on" id="toggleStars"></div></div>
+          <div class="tv-toggle-row"><label>เนบิวลา (Nebula)</label><div class="toggle on" id="toggleNebula"></div></div>
+          <div class="tv-toggle-row"><label>เส้นวงจร (Circuits)</label><div class="toggle on" id="toggleCircuits"></div></div>
+          <div class="tv-toggle-row"><label>วงแหวนพัลส์ (Rings)</label><div class="toggle on" id="togglePulseRings"></div></div>
+          <div class="tv-toggle-row"><label>ตาราง (Grid)</label><div class="toggle on" id="toggleGrid"></div></div>
+          <div class="tv-toggle-row"><label>ดาวตก (Shooting)</label><div class="toggle on" id="toggleShooting"></div></div>
+          <div class="tv-slider-row">
+            <label>ความเร็ว Glow</label>
+            <input type="range" id="setGlowDuration" min="1" max="5" step="0.1" value="2.4">
+            <span class="tv-slider-val" id="lblGlowDuration">2.4s</span>
+          </div>
+        </div>
+
+        <!-- ELEMENTS -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">👁️ องค์ประกอบที่แสดง</div>
+          <div class="tv-toggle-row"><label>โลโก้</label><div class="toggle on" id="toggleShowLogo"></div></div>
+          <div class="tv-toggle-row"><label>ชื่อหน่วยงาน</label><div class="toggle on" id="toggleShowBrandName"></div></div>
+          <div class="tv-toggle-row"><label>เวลาละหมาด</label><div class="toggle on" id="toggleShowPrayer"></div></div>
+          <div class="tv-toggle-row"><label>คิวก่อนหน้า</label><div class="toggle on" id="toggleShowPrev"></div></div>
+          <div class="tv-toggle-row"><label>คิวถัดไป</label><div class="toggle on" id="toggleShowNext"></div></div>
+        </div>
+
+        <!-- CUSTOM MESSAGES -->
+        <div class="tv-sec">
+          <div class="tv-sec-title">💬 ข้อความประกาศเอง</div>
+          <div class="tv-input-row">
+            <label>ข้อความขอบคุณ</label>
+            <input type="text" id="setThankyouText" placeholder="ขอขอบคุณที่ใช้บริการค่ะ">
+          </div>
+          <div class="tv-input-row">
+            <label>ข้อความเตรียมเงิน</label>
+            <input type="text" id="setPrepareText" placeholder="กรุณาเตรียมเงินของท่านไว้ให้พอดี...">
           </div>
         </div>
       </div>
@@ -813,13 +1281,11 @@ svg{display:block}
             <button class="theme-swatch" data-theme="yellow" style="--sw:#eab308" aria-label="เหลือง"></button>
           </div>
         </div>
-
         <div class="logo-settings">
           <div class="logo-preview" id="logoPreview">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 1.5-2.5 3-2.5 4.5 0 1 .5 1.5 1 2H6v10h12V9.5h-4.5c.5-.5 1-1 1-2C14.5 6 13.5 4.5 12 3z"/><path d="M12 3v2"/><rect x="9" y="13" width="6" height="6"/></svg>
             <img id="logoPreviewImg" alt="">
-            <div class="logo-ring"></div>
-            <div class="logo-orbit"></div>
+            <div class="logo-ring"></div><div class="logo-orbit"></div>
           </div>
           <div class="logo-actions">
             <div class="lbl">โลโก้หน่วยงาน (วงกลม)</div>
@@ -828,14 +1294,11 @@ svg{display:block}
           </div>
           <input type="file" id="logoFileInput" accept="image/*" style="display:none">
         </div>
-
         <div class="setting-row"><label>ชื่อหน่วยงาน</label><input type="text" id="setName" value="Noor Queue"></div>
         <div class="setting-row"><label>เลขคิวเริ่มต้น</label>
           <input type="text" id="setStart" value="0" inputmode="numeric" style="max-width:80px"></div>
         <div class="setting-row"><label>ภาษาเสียง</label><select id="setLang">
-          <option value="th">ไทย</option>
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
+          <option value="th">ไทย</option><option value="ar">العربية</option><option value="en">English</option>
         </select></div>
         <div class="setting-row"><label>เสียงเรียก</label><div class="toggle on" id="toggleVoice"></div></div>
         <div class="setting-row"><label>เสียงกระดิ่ง</label><div class="toggle on" id="toggleChime"></div></div>
@@ -856,7 +1319,7 @@ svg{display:block}
         <div style="font-size:11px;color:var(--muted);line-height:1.7">
           <p style="margin-bottom:6px">🌐 <b style="color:var(--primary)">GitHub Pages</b>: Sync ผ่าน BroadcastChannel</p>
           <p style="margin-bottom:6px">📺 <b style="color:var(--primary)">TV</b>: กดปุ่ม TV ด้านบน → F11</p>
-          <p style="color:var(--gold)">💡 ใช้ Chrome เดียวกัน + เครื่องเดียวกัน</p>
+          <p style="color:var(--gold)">🔊 เสียงทั้งหมดออกจากหน้านี้เท่านั้น</p>
         </div>
       </div>
 
@@ -901,72 +1364,58 @@ const ICONS = {
   maghrib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V2"/><path d="M4.22 10.22l1.42 1.42"/><path d="M1 18h2"/><path d="M21 18h2"/><path d="M18.36 11.64l1.42-1.42"/><path d="M23 22H1"/><path d="M8 6l4 4 4-4"/></svg>',
   isha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
 };
-
 const ANNOUNCE_TEXTS = {
-  thankyou: {
-    th: 'ขอขอบคุณที่ใช้บริการค่ะ',
-    ar: 'شكراً لاستخدامكم خدماتنا',
-    en: 'Thank you for using our service',
-  },
-  prepare: {
-    th: 'กรุณาเตรียมเงินของท่านไว้ให้พอดีด้วยค่ะ กรุณาดูแลสัมภาระส่วนตัวด้วยค่ะ',
-    ar: 'يرجى تجهيز نقودكم والانتباه إلى أغراضكم الشخصية',
-    en: 'Please prepare your money in advance and take care of your personal belongings',
-  },
+  thankyou: { th: 'ขอขอบคุณที่ใช้บริการค่ะ', ar: 'شكراً لاستخدامكم خدماتنا', en: 'Thank you for using our service' },
+  prepare: { th: 'กรุณาเตรียมเงินของท่านไว้ให้พอดีด้วยค่ะ กรุณาดูแลสัมภาระส่วนตัวด้วยค่ะ', ar: 'يرجى تجهيز نقودكم والانتباه إلى أغراضكم الشخصية', en: 'Please prepare your money in advance and take care of your personal belongings' },
 };
-
 const DEFAULT_STATE = {
   settings:{
-    name:'Noor Queue', startNumber:0, theme:'cyan',
-    logoData:null,
+    name:'Noor Queue', startNumber:0, theme:'cyan', logoData:null,
     autoCallEnabled:false, autoCallInterval:60, autoCallCount:1,
     autoCallRounds:0, autoCallCurrentRound:0,
     autoCallRepeat:1, autoCallSequenceDelay:5, autoCallRepeatDelay:3,
-    quickDelay:1,
-    prayerReminderEnabled:true, prayerReminderMinutes:20,
+    quickDelay:1, prayerReminderEnabled:true, prayerReminderMinutes:20,
     voiceEnabled:true, chimeEnabled:true, volume:0.8,
     language:'th', showPrev:3, showNext:3, muted:false,
   },
+  tvSettings:{
+    displayMode:'scifi', bgMode:'stars', bgColor:'#0a0f1c', bgImageData:null,
+    numAnim:'pop', fontFamily:'Orbitron',
+    autoCycleAnim: false,  // 🔑 NEW: auto-cycle effects on every call
+    numSize:19, prevSize:3.4, nextSize:4.2,
+    prevY:0, nextY:0, mainY:0, gap:1.2, tilt:28,
+    tickerEnabled:true, tickerText:'', tickerSpeed:30, tickerSize:2.7,
+    clockEnabled:true, clockShowSeconds:true, clockShowDate:true, clock24h:true, clockSize:7,
+    bgSpeed:1, glowDuration:2.4, numPulseDuration:1.2,
+    enableStars:true, enableNebula:true, enableCircuits:true,
+    enablePulseRings:true, enableGrid:true, enableShooting:true,
+    showLogo:true, showBrandName:true, showPrayer:true,
+    showPrev:true, showNext:true,
+    thankyouText:'', prepareText:'',
+    previewSeq:0,
+  },
   queue:{ current:-1, called:false, vip:false },
-  history:[],
-  callSeq:0,
-  callEventNum:-1,
-  announceSeq:0,
-  announceKey:null,
+  history:[], callSeq:0, callEventNum:-1, announceSeq:0, announceKey:null,
 };
 let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-
-let autoCallTimer = null;
-let batchId = 0;
+let autoCallTimer = null, batchId = 0;
 const sleepResolvers = new Map();
-let quickRunning = false;
-let quickBatchId = 0;
-
-// ============================================================
-//  GitHub Pages: BroadcastChannel + localStorage ONLY
-// ============================================================
+let quickRunning = false, quickBatchId = 0;
 const STORAGE_KEY = 'noor-queue-gh-v10';
 const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('noor-queue-gh') : null;
 
-function loadState(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw) state = deepMerge(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
-  }catch(e){}
-}
+function loadState(){ try{ const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw) state = deepMerge(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw)); }catch(e){} }
 function saveState(broadcast = true){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-  if(broadcast && channel){
-    try{ channel.postMessage({type:'state', state}); }catch(e){}
-  }
+  if(broadcast && channel){ try{ channel.postMessage({type:'state', state}); }catch(e){} }
 }
 function deepMerge(target, src){
   if(typeof src !== 'object' || src === null) return src;
   const out = Array.isArray(target) ? [...target] : {...target};
   for(const k of Object.keys(src)){
-    if(src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) && target[k]){
-      out[k] = deepMerge(target[k], src[k]);
-    } else { out[k] = src[k]; }
+    if(src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) && target[k]) out[k] = deepMerge(target[k], src[k]);
+    else out[k] = src[k];
   }
   return out;
 }
@@ -975,62 +1424,145 @@ if(channel){
     if(e.data && e.data.type === 'state'){
       state = deepMerge(state, e.data.state);
       applyTheme(state.settings.theme);
-      renderAll();
-      updateAutoCallFromState();
+      renderAll(); updateAutoCallFromState();
     }
   };
 }
-
-function connectWS(){
-  if(channel){
-    setConnStatus(true);
-  } else {
-    setConnStatus(false);
-  }
-}
+function connectWS(){ setConnStatus(!!channel); }
 function setConnStatus(on){
-  const dot = document.getElementById('connDot');
-  const txt = document.getElementById('connText');
+  const dot = document.getElementById('connDot'), txt = document.getElementById('connText');
   if(dot) dot.classList.toggle('on', on);
   if(txt) txt.textContent = on ? 'SYNC ACTIVE' : 'OFFLINE';
 }
 function applyTheme(theme){ document.documentElement.setAttribute('data-theme', theme || 'cyan'); }
 
-/* ============ AUDIO (v11 — async-safe) ============ */
-let audioCtx = null;
+/* ============ 50 ANIMATION SHUFFLE BAG ============ */
+const ALL_ANIMS = [
+  // Original 20
+  'pop','flip','slideDown','slideUp','zoomIn','glitch','bounce','fadeSpin',
+  'rotate','skew','swing','flash','shake','dropIn','rollIn','squeeze',
+  'explode','matrix','typewriter','blur',
+  // 3D new 11
+  'spin3D','flipX3D','tumble3D','rotateIn3D','swing3D','rotateX360',
+  'rotateY720','zoomFlip','perspective','depth','flipIn3D',
+  // Movement new 7
+  'slideLeft','slideRight','cascade',
+  // Power new 5
+  'warp','sonar','ripple','heartbeat','glow',
+  // Special new 4
+  'holo','shimmer','crystal','materialize','teleport','scramble',
+  // Extra 3
+  'zoomOut','zoomBounce','wobble','jello','rubberBand',
+];
+// Dedupe & keep order
+const UNIQUE_ANIMS = [...new Set(ALL_ANIMS)];
+let animBag = [];
 
+function pickNextAnim(){
+  const cur = state.tvSettings.numAnim || 'pop';
+  if(animBag.length === 0){
+    animBag = [...UNIQUE_ANIMS].filter(a => a !== cur).sort(() => Math.random() - 0.5);
+  }
+  let pick = animBag.pop();
+  if(pick === cur){
+    if(animBag.length === 0){
+      animBag = [...UNIQUE_ANIMS].filter(a => a !== cur).sort(() => Math.random() - 0.5);
+    }
+    pick = animBag.pop();
+  }
+  return pick;
+}
+
+/* 🔑 AUTO-CYCLE: called inside incrementQueue when autoCycleAnim is ON */
+function autoCycleEffect(){
+  if(!state.tvSettings || !state.tvSettings.autoCycleAnim) return;
+  const newAnim = pickNextAnim();
+  state.tvSettings.numAnim = newAnim;
+  // Note: don't increment previewSeq — callSeq change will trigger pulse on TV
+}
+
+function randomizeAnim(){
+  ensureAudio();
+  const newAnim = pickNextAnim();
+  state.tvSettings.numAnim = newAnim;
+  state.tvSettings.previewSeq = (state.tvSettings.previewSeq || 0) + 1;
+  saveState();
+  renderTvSettings();
+  showToast('🎲 ' + newAnim);
+  flashSoundWave(1500);
+}
+function pickRandomDifferent(arr, current){
+  const avail = arr.filter(x => x !== current);
+  return avail[Math.floor(Math.random() * avail.length)] || arr[0];
+}
+function randomizeAll(){
+  ensureAudio();
+  const modes = ['scifi','classic','islamic','minimal'];
+  const bgs = ['stars','gradient','preset-scientific','preset-islamic',
+    'preset-cartoon','preset-black','preset-white','preset-sepia','pattern'];
+  const fonts = ['Orbitron','Audiowide','Righteous','Michroma','Russo One',
+    'Exo 2','Chakra Petch','Bungee','Kanit','Prompt','Sarabun','Mitr',
+    'IBM Plex Sans Thai','Noto Sans Thai','Roboto','Inter','Poppins',
+    'Montserrat','Oswald','Anton','Bebas Neue','Share Tech Mono',
+    'Space Mono','JetBrains Mono','Fira Code','Source Code Pro',
+    'Press Start 2P','Rajdhani','Tajawal'];
+  const newAnim = pickNextAnim();
+  state.tvSettings.numAnim = newAnim;
+  state.tvSettings.displayMode = pickRandomDifferent(modes, state.tvSettings.displayMode);
+  state.tvSettings.bgMode = pickRandomDifferent(bgs, state.tvSettings.bgMode);
+  state.tvSettings.fontFamily = pickRandomDifferent(fonts, state.tvSettings.fontFamily);
+  state.tvSettings.previewSeq = (state.tvSettings.previewSeq || 0) + 1;
+  saveState();
+  renderTvSettings();
+  flashSoundWave(2000);
+  showToast(`🎲 ${state.tvSettings.displayMode}/${newAnim}/${state.tvSettings.fontFamily}`);
+}
+function toggleAutoCycle(){
+  ensureAudio();
+  state.tvSettings.autoCycleAnim = !state.tvSettings.autoCycleAnim;
+  saveState();
+  renderTvSettings();
+  if(state.tvSettings.autoCycleAnim){
+    showToast('🎲 เปิดออโต้สลับเอฟเฟค');
+    // Preview immediately
+    const newAnim = pickNextAnim();
+    state.tvSettings.numAnim = newAnim;
+    state.tvSettings.previewSeq = (state.tvSettings.previewSeq || 0) + 1;
+    saveState();
+    renderTvSettings();
+  } else {
+    showToast('🎲 ปิดออโต้สลับเอฟเฟค');
+  }
+}
+function getAnimTag(){
+  if(state.tvSettings && state.tvSettings.autoCycleAnim){
+    return ` · ✨ ${state.tvSettings.numAnim}`;
+  }
+  return '';
+}
+
+/* AUDIO */
+let audioCtx = null;
 function ensureAudio(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
   if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
-
 async function ensureAudioAsync(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
-  if(audioCtx && audioCtx.state === 'suspended'){
-    try { await audioCtx.resume(); } catch(e){}
-  }
+  if(audioCtx && audioCtx.state === 'suspended'){ try{ await audioCtx.resume(); }catch(e){} }
   return audioCtx;
 }
-
-// Silent warmup to wake audio pipeline (must be called from user gesture)
 async function activateAudio(){
   const ctx = await ensureAudioAsync();
   if(!ctx || ctx.state !== 'running') return;
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    gain.gain.value = 0.0001;
-    osc.connect(gain).connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.01);
-  } catch(e){}
+  try{ const osc = ctx.createOscillator(), gain = ctx.createGain();
+    gain.gain.value = 0.0001; osc.connect(gain).connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.01); }catch(e){}
 }
-
-// Async chime — waits for audio context to be ready
 async function playChimeAsync(){
   if(state.settings.muted) return;
-  try {
+  try{
     const ctx = await ensureAudioAsync();
     if(!ctx || ctx.state !== 'running') return;
     const vol = state.settings.volume, now = ctx.currentTime;
@@ -1044,45 +1576,25 @@ async function playChimeAsync(){
       osc.connect(gain).connect(ctx.destination);
       osc.start(now+n.t); osc.stop(now+n.t+1.5);
     });
-  } catch(e) {
-    console.warn('playChimeAsync error:', e);
-  }
+  }catch(e){ console.warn('playChimeAsync error:', e); }
 }
-
-// Sync chime (legacy compat)
-function playChime(){
-  playChimeAsync().catch(()=>{});
-}
-
+function playChime(){ playChimeAsync().catch(()=>{}); }
 function flashSoundWave(duration = 2500){
   const el = document.getElementById('soundWave'); if(!el) return;
   el.classList.add('active');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('active'), duration);
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('active'), duration);
 }
 function flashScreen(){
   const el = document.getElementById('flashOverlay'); if(!el) return;
-  el.classList.remove('flash');
-  void el.offsetWidth;
-  el.classList.add('flash');
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }
-function vibrate(pattern){
-  if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} }
-}
-
-// Resume audio when page becomes visible again
+function vibrate(pattern){ if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} } }
 document.addEventListener('visibilitychange', () => {
-  if(!document.hidden && audioCtx && audioCtx.state === 'suspended'){
-    audioCtx.resume().catch(()=>{});
-  }
+  if(!document.hidden && audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
 });
-
-// Resume audio on any user interaction (safety net)
 ['click', 'touchstart', 'keydown'].forEach(evt => {
   document.addEventListener(evt, () => {
-    if(audioCtx && audioCtx.state === 'suspended'){
-      audioCtx.resume().catch(()=>{});
-    }
+    if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   }, { passive: true });
 });
 
@@ -1107,8 +1619,7 @@ function egyptTzOffset(date){
 }
 function computePrayerTimes(date = new Date()){
   const jd = julianDay(date), d = jd - 2451545.0;
-  const g = toRad(357.529 + 0.98560028*d);
-  const q = 280.459 + 0.98564736*d;
+  const g = toRad(357.529 + 0.98560028*d), q = 280.459 + 0.98564736*d;
   const L = toRad(q + 1.915*Math.sin(g) + 0.020*Math.sin(2*g));
   const e = toRad(23.439 - 0.00000036*d);
   const RA = toDeg(Math.atan2(Math.cos(e)*Math.sin(L), Math.cos(L)))/15;
@@ -1127,11 +1638,8 @@ function computePrayerTimes(date = new Date()){
   const Hasr = hourAngle(asrAlt);
   const tz = egyptTzOffset(date);
   const norm = h => ((h%24)+24)%24;
-  return {
-    fajr: norm(dhuhrUTC - Hfajr + tz), dhuhr: norm(dhuhrUTC + tz),
-    asr: norm(dhuhrUTC + Hasr + tz), maghrib: norm(dhuhrUTC + Hrise + tz) + 1/60,
-    isha: norm(dhuhrUTC + Hisha + tz), tz,
-  };
+  return { fajr:norm(dhuhrUTC-Hfajr+tz), dhuhr:norm(dhuhrUTC+tz), asr:norm(dhuhrUTC+Hasr+tz),
+    maghrib:norm(dhuhrUTC+Hrise+tz)+1/60, isha:norm(dhuhrUTC+Hisha+tz), tz };
 }
 function fmtHM(h){ const hh = Math.floor(h), mm = Math.floor((h-hh)*60);
   return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'); }
@@ -1166,7 +1674,6 @@ function fmtCountdown(min){
   const h = Math.floor(min/60), m = min%60;
   return h > 0 ? `ในอีก ${h} ชม. ${m} นาที` : `ในอีก ${m} นาที`;
 }
-
 let lastRemindedPrayerKey = null;
 function checkPrayerReminder(){
   if(!state.settings.prayerReminderEnabled) return;
@@ -1194,34 +1701,24 @@ function triggerPrayerReminder(prayer, minutes){
   showToast(`🕌 เตือนละหมาด${prayer.nameTh} ในอีก ${minutes} นาที`);
 }
 
-/* ============ SPEECH ============ */
-const THAI_DIGITS = {'0':'ศูนย์','1':'หนึ่ง','2':'สอง','3':'สาม','4':'สี่',
-  '5':'ห้า','6':'หก','7':'เจ็ด','8':'แปด','9':'เก้า'};
-function numberToThaiDigits(num){
-  return String(num).padStart(2,'0').split('').map(d => THAI_DIGITS[d] || d).join('');
-}
-
+/* SPEECH */
+const THAI_DIGITS = {'0':'ศูนย์','1':'หนึ่ง','2':'สอง','3':'สาม','4':'สี่','5':'ห้า','6':'หก','7':'เจ็ด','8':'แปด','9':'เก้า'};
+function numberToThaiDigits(num){ return String(num).padStart(2,'0').split('').map(d => THAI_DIGITS[d] || d).join(''); }
 const activeSpeechResolvers = new Set();
 const speechQueue = [];
 let speechBusy = false;
-
 function cancelAllSpeech(){
   speechQueue.length = 0;
   if('speechSynthesis' in window) try{ speechSynthesis.cancel(); }catch(e){}
-  for(const fn of [...activeSpeechResolvers]){
-    try{ fn(); }catch(e){}
-  }
+  for(const fn of [...activeSpeechResolvers]){ try{ fn(); }catch(e){} }
   activeSpeechResolvers.clear();
   speechBusy = false;
 }
-
 function speakQueue(num){ return enqueueSpeech({ type:'queue', num }); }
 function speakMessage(text){ return enqueueSpeech({ type:'text', text }); }
 function enqueueSpeech(item){
   return new Promise(resolve => {
-    if(state.settings.muted || !state.settings.voiceEnabled || !('speechSynthesis' in window)){
-      resolve(); return;
-    }
+    if(state.settings.muted || !state.settings.voiceEnabled || !('speechSynthesis' in window)){ resolve(); return; }
     speechQueue.push({ ...item, resolve });
     processSpeechQueue();
   });
@@ -1238,11 +1735,9 @@ async function processSpeechQueue(){
 }
 function playUtterance(item){
   return new Promise(resolve => {
-    const startTime = Date.now();
-    const minDuration = 2200;
+    const startTime = Date.now(), minDuration = 2200;
     const lang = state.settings.language;
     let text, utterLang;
-
     if(item.type === 'text'){
       text = item.text;
       utterLang = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-US' : 'th-TH';
@@ -1252,7 +1747,6 @@ function playUtterance(item){
       else if(lang === 'en'){ text = `Number ${String(num).padStart(2,'0').split('').join(' ')}, please proceed to the counter`; utterLang = 'en-US'; }
       else { text = `คิวหมายเลข ${numberToThaiDigits(num)} กรุณาเข้าที่เคาน์เตอร์`; utterLang = 'th-TH'; }
     }
-
     let finished = false;
     const finish = () => {
       if(finished) return;
@@ -1263,7 +1757,6 @@ function playUtterance(item){
       else resolve();
     };
     activeSpeechResolvers.add(finish);
-
     try{
       const u = new SpeechSynthesisUtterance(text);
       u.lang = utterLang; u.rate = 0.85; u.pitch = 1; u.volume = state.settings.volume;
@@ -1272,115 +1765,74 @@ function playUtterance(item){
         const th = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
         if(th) u.voice = th;
       }
-      u.onend = finish;
-      u.onerror = finish;
+      u.onend = finish; u.onerror = finish;
       setTimeout(finish, 15000);
       speechSynthesis.speak(u);
     }catch(e){ finish(); }
   });
 }
 
-/* ============ UNIFIED CALL QUEUE (v11) ============ */
-// Each item = chime + speech + repeats as ONE atomic unit
-// Guarantees: no overlap even with rapid presses
+/* UNIFIED CALL QUEUE */
 const callQueue = [];
-let callQueueBusy = false;
-let callQueueToken = 0;
+let callQueueBusy = false, callQueueToken = 0;
 const callQueueResolvers = new Set();
-
 function enqueueCall(item){
   return new Promise(resolve => {
     const entry = { ...item, resolve, token: callQueueToken };
     callQueue.push(entry);
     callQueueResolvers.add(resolve);
-    if(!callQueueBusy){
-      processCallQueue();
-    }
+    if(!callQueueBusy) processCallQueue();
   });
 }
-
 function cancelCallQueue(){
   callQueueToken++;
   callQueue.length = 0;
-  for(const resolve of [...callQueueResolvers]){
-    try { resolve(); } catch(e){}
-  }
+  for(const resolve of [...callQueueResolvers]){ try { resolve(); } catch(e){} }
   callQueueResolvers.clear();
 }
-
 async function processCallQueue(){
   if(callQueueBusy) return;
   callQueueBusy = true;
-  try {
+  try{
     while(callQueue.length > 0){
       const item = callQueue.shift();
       callQueueResolvers.delete(item.resolve);
-      try {
-        await playCallItem(item);
-      } catch(e) {
-        console.warn('playCallItem error:', e);
-      }
+      try { await playCallItem(item); } catch(e) { console.warn('playCallItem error:', e); }
       item.resolve();
     }
-  } finally {
-    callQueueBusy = false;
-  }
-  // Process any items added during the finally block
-  if(callQueue.length > 0){
-    processCallQueue();
-  }
+  } finally { callQueueBusy = false; }
+  if(callQueue.length > 0) processCallQueue();
 }
-
 async function playCallItem(item){
   const { num, vip, repeats, repDelay, batchCheck, text, token } = item;
   if(token !== callQueueToken) return;
   if(batchCheck && !batchCheck()) return;
-
   await ensureAudioAsync();
-
   const reps = Math.max(1, repeats || 1);
   for(let r = 0; r < reps; r++){
     if(token !== callQueueToken) return;
     if(batchCheck && !batchCheck()) return;
-
-    // Chime
-    if(state.settings.chimeEnabled){
-      await playChimeAsync();
-      await sleep(700);
-    }
-
+    if(state.settings.chimeEnabled){ await playChimeAsync(); await sleep(700); }
     if(token !== callQueueToken) return;
     if(batchCheck && !batchCheck()) return;
-
-    // Speech
     if(state.settings.voiceEnabled){
-      if(text){
-        await speakMessage(text);
-      } else {
-        await speakQueue(num);
-      }
-    } else if(!state.settings.chimeEnabled){
-      // No sound configured — still give timing
-      await sleep(500);
-    }
-
+      if(text) await speakMessage(text);
+      else await speakQueue(num);
+    } else if(!state.settings.chimeEnabled){ await sleep(500); }
     if(token !== callQueueToken) return;
     if(batchCheck && !batchCheck()) return;
-
-    // Repeat delay
-    if(r < reps - 1 && repDelay > 0){
-      await sleep(repDelay * 1000);
-    }
+    if(r < reps - 1 && repDelay > 0) await sleep(repDelay * 1000);
   }
 }
 
 /* QUEUE LOGIC */
-function fmtNum(n){
-  if(typeof n !== 'number' || isNaN(n) || n < 0) return '—';
-  return String(n).padStart(2,'0');
-}
+function fmtNum(n){ if(typeof n !== 'number' || isNaN(n) || n < 0) return '—'; return String(n).padStart(2,'0'); }
 function incrementQueue(vip = false, opts = {}){
   const { silent = false } = opts;
+  // 🔑 AUTO-CYCLE: every call (not silent) picks a new animation
+  if(!silent){
+    autoCycleEffect();
+  }
   state.queue.current += 1;
   state.queue.called = true;
   state.queue.vip = vip;
@@ -1394,34 +1846,30 @@ function incrementQueue(vip = false, opts = {}){
   saveState(); renderAll();
   const heroEl = document.getElementById('heroNumber');
   if(heroEl){
-    heroEl.classList.remove('pop');
-    void heroEl.offsetWidth;
-    heroEl.classList.add('pop');
+    heroEl.classList.remove('pop'); void heroEl.offsetWidth; heroEl.classList.add('pop');
   }
   return num;
 }
-
 function callNext(){
   ensureAudio();
   const num = incrementQueue(false);
   flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
   enqueueCall({ num, vip: false, repeats: 1 });
-  showToast(`เรียกคิว ${fmtNum(num)}`);
+  showToast(`เรียกคิว ${fmtNum(num)}${getAnimTag()}`);
 }
 function callVip(){
   ensureAudio();
   const num = incrementQueue(true);
   flashScreen(); vibrate([100, 50, 100, 50, 100]); flashSoundWave(4000);
   enqueueCall({ num, vip: true, repeats: 1 });
-  showToast(`⭐ เรียกคิวพิเศษ ${fmtNum(num)}`);
+  showToast(`⭐ เรียกคิวพิเศษ ${fmtNum(num)}${getAnimTag()}`);
 }
 function recall(){
   if(!state.queue.called){ showToast('ยังไม่มีคิวที่เรียก'); return; }
   ensureAudio();
   state.callSeq = (state.callSeq || 0) + 1;
   state.callEventNum = state.queue.current;
-  saveState();
-  flashSoundWave(3000);
+  saveState(); flashSoundWave(3000);
   enqueueCall({ num: state.queue.current, vip: state.queue.vip, repeats: 1 });
   showToast(`เรียกซ้ำคิว ${fmtNum(state.queue.current)}`);
 }
@@ -1435,9 +1883,7 @@ function resetQueue(){
   if(!confirm('ต้องการรีเซ็ตคิวทั้งหมดหรือไม่?')) return;
   batchId++; quickBatchId++; quickRunning = false;
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
-  cancelSleeps();
-  cancelAllSpeech();
-  cancelCallQueue();
+  cancelSleeps(); cancelAllSpeech(); cancelCallQueue();
   state.settings.autoCallEnabled = false;
   state.settings.autoCallCurrentRound = 0;
   state.queue.current = state.settings.startNumber - 1;
@@ -1485,25 +1931,19 @@ async function quickAction(count){
     if(parseInt(b.dataset.count) === count) b.classList.add('running');
     b.disabled = true;
   });
-
   const delay = Math.max(0, Math.min(30, state.settings.quickDelay));
   ensureAudio();
-
   const batchCheck = () => myQuickId === quickBatchId;
-
   for(let i = 0; i < count; i++){
     if(myQuickId !== quickBatchId) break;
     const num = incrementQueue(false);
     updateQuickProgress(i + 1, count, num);
-    showToast(`⚡ Quick ${i + 1}/${count} · คิว ${fmtNum(num)}`);
+    showToast(`⚡ Quick ${i + 1}/${count} · คิว ${fmtNum(num)}${getAnimTag()}`);
     flashScreen(); vibrate([80, 40, 80]); flashSoundWave(3000);
-
-    // Await the entire call (chime + speech) to finish
     await enqueueCall({ num, vip: false, repeats: 1, batchCheck });
     if(myQuickId !== quickBatchId) break;
     if(i < count - 1 && delay > 0) await sleep(delay * 1000);
   }
-
   if(myQuickId === quickBatchId){
     quickRunning = false;
     document.querySelectorAll('.quick-btn').forEach(b => {
@@ -1513,7 +1953,6 @@ async function quickAction(count){
     showToast(`⚡ Quick เสร็จสิ้น (${count} คิว)`);
   }
 }
-
 function updateQuickProgress(current, total, num){
   const prog = document.getElementById('quickProgress');
   const txt = document.getElementById('quickProgressText');
@@ -1530,16 +1969,16 @@ function updateQuickProgress(current, total, num){
 /* ANNOUNCEMENTS */
 async function announce(key){
   ensureAudio();
-  const text = ANNOUNCE_TEXTS[key]?.[state.settings.language] || ANNOUNCE_TEXTS[key]?.th || '';
+  const tvS = state.tvSettings || {};
+  let text;
+  if(key === 'thankyou' && tvS.thankyouText && tvS.thankyouText.trim()) text = tvS.thankyouText.trim();
+  else if(key === 'prepare' && tvS.prepareText && tvS.prepareText.trim()) text = tvS.prepareText.trim();
+  else text = ANNOUNCE_TEXTS[key]?.[state.settings.language] || ANNOUNCE_TEXTS[key]?.th || '';
   if(!text) return;
   state.announceSeq = (state.announceSeq || 0) + 1;
   state.announceKey = key;
-  saveState();
-  flashSoundWave(4000);
-
-  // Queue it (will play after any current call finishes)
+  saveState(); flashSoundWave(4000);
   await enqueueCall({ num: null, vip: false, repeats: 1, text });
-
   showToast(`📢 ประกาศ: ${key === 'thankyou' ? 'ขอบคุณ' : 'เตรียมเงิน'}`);
 }
 
@@ -1547,9 +1986,7 @@ async function announce(key){
 function stopAutoCall(){
   batchId++;
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
-  cancelSleeps();
-  cancelAllSpeech();
-  cancelCallQueue();
+  cancelSleeps(); cancelAllSpeech(); cancelCallQueue();
   state.settings.autoCallEnabled = false;
   state.settings.autoCallCurrentRound = 0;
   saveState(); renderAutoStatus();
@@ -1558,13 +1995,10 @@ function stopAutoCall(){
 function stopAutoCallLocal(){
   batchId++;
   if(autoCallTimer){ clearTimeout(autoCallTimer); autoCallTimer = null; }
-  cancelSleeps();
-  cancelAllSpeech();
-  cancelCallQueue();
+  cancelSleeps(); cancelAllSpeech(); cancelCallQueue();
   renderAutoStatus();
 }
 function startAutoCall(){
-  // 🔑 Warm up audio during user gesture
   activateAudio().catch(()=>{});
   batchId++;
   const myBatchId = batchId;
@@ -1580,9 +2014,7 @@ function scheduleBatch(myBatchId){
   if(!state.settings.autoCallEnabled) return;
   const s = state.settings;
   if(s.autoCallRounds > 0 && s.autoCallCurrentRound >= s.autoCallRounds){
-    stopAutoCall();
-    showToast('จบรอบการเรียกอัตโนมัติ');
-    return;
+    stopAutoCall(); showToast('จบรอบการเรียกอัตโนมัติ'); return;
   }
   const interval = Math.max(5, s.autoCallInterval) * 1000;
   autoCallTimer = setTimeout(async () => {
@@ -1601,22 +2033,17 @@ function scheduleBatch(myBatchId){
 async function runBatch(myBatchId){
   const count = Math.max(1, Math.min(50, state.settings.autoCallCount));
   const batchCheck = () => myBatchId === batchId && state.settings.autoCallEnabled;
-
   for(let i = 0; i < count; i++){
     if(myBatchId !== batchId) return;
     if(!state.settings.autoCallEnabled) return;
     const repeats = Math.max(1, Math.min(5, state.settings.autoCallRepeat));
     const seqDelay = Math.max(1, Math.min(60, state.settings.autoCallSequenceDelay));
     const repDelay = Math.max(1, Math.min(30, state.settings.autoCallRepeatDelay));
-
     const num = incrementQueue(false);
     setBatchProgress(i + 1, count, num);
-    showToast(`เรียกคิว ${fmtNum(num)} (${i+1}/${count})`);
+    showToast(`เรียกคิว ${fmtNum(num)} (${i+1}/${count})${getAnimTag()}`);
     flashScreen(); vibrate([100, 50, 100]); flashSoundWave(3500);
-
-    // 🔑 Queue the entire call (chime + repeats of speech) — await until done
     await enqueueCall({ num, vip: false, repeats, repDelay, batchCheck });
-
     if(myBatchId !== batchId) return;
     if(!state.settings.autoCallEnabled) return;
     if(i < count - 1) await sleep(seqDelay * 1000);
@@ -1632,14 +2059,13 @@ function updateAutoCallFromState(){
   if(!state.settings.autoCallEnabled && autoCallTimer) stopAutoCallLocal();
 }
 
-/* LOGO */
-function processLogoFile(file){
+/* LOGO / IMAGE */
+function processLogoFile(file, maxSize = 200){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
       img.onload = () => {
-        const maxSize = 200;
         const canvas = document.createElement('canvas');
         let w = img.width, h = img.height;
         if(w > h){ h = Math.round(h * maxSize / w); w = maxSize; }
@@ -1647,7 +2073,8 @@ function processLogoFile(file){
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/png'));
+        const type = file.type || 'image/png';
+        resolve(canvas.toDataURL(type, 0.85));
       };
       img.onerror = reject;
       img.src = ev.target.result;
@@ -1669,6 +2096,221 @@ function renderLogo(){
   if(logoPreview && logoPreviewImg){
     logoPreview.classList.toggle('has-image', hasLogo);
     if(hasLogo) logoPreviewImg.src = state.settings.logoData;
+  }
+}
+
+/* TV SETTINGS BINDINGS */
+function bindTvSettings(){
+  const toggles = [
+    ['toggleTicker','tickerEnabled'], ['toggleClock','clockEnabled'],
+    ['toggleClockSeconds','clockShowSeconds'], ['toggleClockDate','clockShowDate'],
+    ['toggleClock24h','clock24h'], ['toggleStars','enableStars'],
+    ['toggleNebula','enableNebula'], ['toggleCircuits','enableCircuits'],
+    ['togglePulseRings','enablePulseRings'], ['toggleGrid','enableGrid'],
+    ['toggleShooting','enableShooting'], ['toggleShowLogo','showLogo'],
+    ['toggleShowBrandName','showBrandName'], ['toggleShowPrayer','showPrayer'],
+    ['toggleShowPrev','showPrev'], ['toggleShowNext','showNext'],
+  ];
+  toggles.forEach(([id, key]) => {
+    const el = document.getElementById(id); if(!el) return;
+    el.onclick = () => {
+      state.tvSettings[key] = !(state.tvSettings[key] !== false);
+      el.classList.toggle('on', state.tvSettings[key]);
+      saveState();
+    };
+  });
+
+  const ranges = [
+    ['setTickerSpeed','tickerSpeed','lblTickerSpeed','s', v => v.toFixed(0)],
+    ['setTickerSize','tickerSize','lblTickerSize','', v => v.toFixed(1)],
+    ['setClockSize','clockSize','lblClockSize','', v => v.toFixed(1)],
+    ['setBgSpeed','bgSpeed','lblBgSpeed','x', v => v.toFixed(1)],
+    ['setGlowDuration','glowDuration','lblGlowDuration','s', v => v.toFixed(1)],
+    ['setNumSize','numSize','lblNumSize','', v => v.toFixed(1)],
+    ['setPrevSize','prevSize','lblPrevSize','', v => v.toFixed(1)],
+    ['setNextSize','nextSize','lblNextSize','', v => v.toFixed(1)],
+    ['setPrevY','prevY','lblPrevY','', v => v.toFixed(0)],
+    ['setNextY','nextY','lblNextY','', v => v.toFixed(0)],
+    ['setMainY','mainY','lblMainY','', v => v.toFixed(0)],
+    ['setGap','gap','lblGap','', v => v.toFixed(1)],
+    ['setTilt','tilt','lblTilt','°', v => v.toFixed(0)],
+  ];
+  ranges.forEach(([id, key, lblId, suffix, fmt]) => {
+    const el = document.getElementById(id); if(!el) return;
+    const lbl = document.getElementById(lblId);
+    el.oninput = () => {
+      const v = parseFloat(el.value);
+      state.tvSettings[key] = v;
+      if(lbl) lbl.textContent = fmt(v) + suffix;
+      saveState();
+    };
+  });
+
+  const ta = document.getElementById('setTickerText');
+  if(ta) ta.onchange = (e) => { state.tvSettings.tickerText = e.target.value; saveState(); };
+  const sth = document.getElementById('setThankyouText');
+  if(sth) sth.onchange = (e) => { state.tvSettings.thankyouText = e.target.value; saveState(); };
+  const sp = document.getElementById('setPrepareText');
+  if(sp) sp.onchange = (e) => { state.tvSettings.prepareText = e.target.value; saveState(); };
+
+  document.querySelectorAll('#displayModeGrid .mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      state.tvSettings.displayMode = btn.dataset.mode;
+      saveState(); renderTvSettings();
+      showToast('🎨 โหมด: ' + btn.dataset.mode);
+    };
+  });
+  document.querySelectorAll('#bgModeGrid .mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      state.tvSettings.bgMode = btn.dataset.bgmode;
+      saveState(); renderTvSettings();
+      showToast('🖼️ พื้นหลัง: ' + btn.dataset.bgmode);
+    };
+  });
+
+  const bgColorEl = document.getElementById('setBgColor');
+  if(bgColorEl){ bgColorEl.oninput = (e) => { state.tvSettings.bgColor = e.target.value; saveState(); }; }
+
+  const btnBgUpload = document.getElementById('btnBgUpload');
+  const bgFileInput = document.getElementById('bgFileInput');
+  const btnBgReset = document.getElementById('btnBgReset');
+  if(btnBgUpload && bgFileInput){
+    btnBgUpload.onclick = () => bgFileInput.click();
+    bgFileInput.onchange = async (e) => {
+      const file = e.target.files[0]; if(!file) return;
+      try{
+        const dataUrl = await processLogoFile(file, 1600);
+        state.tvSettings.bgImageData = dataUrl;
+        saveState(); renderTvSettings();
+        showToast('🖼️ เปลี่ยนพื้นหลังแล้ว');
+      }catch(err){ showToast('❌ โหลดรูปไม่สำเร็จ'); }
+      e.target.value = '';
+    };
+  }
+  if(btnBgReset){
+    btnBgReset.onclick = () => {
+      if(!state.tvSettings.bgImageData){ showToast('ยังไม่มีรูป'); return; }
+      state.tvSettings.bgImageData = null;
+      saveState(); renderTvSettings();
+      showToast('🗑️ ลบพื้นหลังแล้ว');
+    };
+  }
+
+  const numAnimSelect = document.getElementById('setNumAnim');
+  if(numAnimSelect){
+    numAnimSelect.onchange = (e) => {
+      state.tvSettings.numAnim = e.target.value;
+      state.tvSettings.previewSeq = (state.tvSettings.previewSeq || 0) + 1;
+      saveState();
+      showToast('✨ อนิเมชัน: ' + e.target.value);
+    };
+  }
+  const fontSelect = document.getElementById('setFontFamily');
+  if(fontSelect){
+    fontSelect.onchange = (e) => {
+      state.tvSettings.fontFamily = e.target.value;
+      saveState();
+      showToast('🔤 ฟอนต์: ' + e.target.value);
+    };
+  }
+
+  // Random buttons
+  const btnRandomAnim = document.getElementById('btnRandomAnim');
+  if(btnRandomAnim) btnRandomAnim.onclick = randomizeAnim;
+  const btnRandomAll = document.getElementById('btnRandomAll');
+  if(btnRandomAll) btnRandomAll.onclick = randomizeAll;
+
+  // 🔑 Auto-cycle toggle
+  const btnAutoCycle = document.getElementById('btnAutoCycle');
+  if(btnAutoCycle) btnAutoCycle.onclick = toggleAutoCycle;
+}
+
+function renderTvSettings(){
+  const s = state.tvSettings || {};
+  const toggles = [
+    ['toggleTicker','tickerEnabled'], ['toggleClock','clockEnabled'],
+    ['toggleClockSeconds','clockShowSeconds'], ['toggleClockDate','clockShowDate'],
+    ['toggleClock24h','clock24h'], ['toggleStars','enableStars'],
+    ['toggleNebula','enableNebula'], ['toggleCircuits','enableCircuits'],
+    ['togglePulseRings','enablePulseRings'], ['toggleGrid','enableGrid'],
+    ['toggleShooting','enableShooting'], ['toggleShowLogo','showLogo'],
+    ['toggleShowBrandName','showBrandName'], ['toggleShowPrayer','showPrayer'],
+    ['toggleShowPrev','showPrev'], ['toggleShowNext','showNext'],
+  ];
+  toggles.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('on', s[key] !== false);
+  });
+
+  const ranges = [
+    ['setTickerSpeed', s.tickerSpeed || 30, 'lblTickerSpeed', 's', v => v.toFixed(0)],
+    ['setTickerSize', s.tickerSize || 2.7, 'lblTickerSize', '', v => v.toFixed(1)],
+    ['setClockSize', s.clockSize || 7, 'lblClockSize', '', v => v.toFixed(1)],
+    ['setBgSpeed', (s.bgSpeed !== undefined ? s.bgSpeed : 1), 'lblBgSpeed', 'x', v => v.toFixed(1)],
+    ['setGlowDuration', s.glowDuration || 2.4, 'lblGlowDuration', 's', v => v.toFixed(1)],
+    ['setNumSize', s.numSize || 19, 'lblNumSize', '', v => v.toFixed(1)],
+    ['setPrevSize', s.prevSize || 3.4, 'lblPrevSize', '', v => v.toFixed(1)],
+    ['setNextSize', s.nextSize || 4.2, 'lblNextSize', '', v => v.toFixed(1)],
+    ['setPrevY', s.prevY || 0, 'lblPrevY', '', v => v.toFixed(0)],
+    ['setNextY', s.nextY || 0, 'lblNextY', '', v => v.toFixed(0)],
+    ['setMainY', s.mainY || 0, 'lblMainY', '', v => v.toFixed(0)],
+    ['setGap', s.gap || 1.2, 'lblGap', '', v => v.toFixed(1)],
+    ['setTilt', s.tilt || 28, 'lblTilt', '°', v => v.toFixed(0)],
+  ];
+  ranges.forEach(([id, val, lblId, suffix, fmt]) => {
+    const el = document.getElementById(id);
+    const lbl = document.getElementById(lblId);
+    if(el && document.activeElement !== el) el.value = val;
+    if(lbl) lbl.textContent = fmt(val) + suffix;
+  });
+
+  const ta = document.getElementById('setTickerText');
+  if(ta && document.activeElement !== ta) ta.value = s.tickerText || '';
+  const sth = document.getElementById('setThankyouText');
+  if(sth && document.activeElement !== sth) sth.value = s.thankyouText || '';
+  const sp = document.getElementById('setPrepareText');
+  if(sp && document.activeElement !== sp) sp.value = s.prepareText || '';
+
+  document.querySelectorAll('#displayModeGrid .mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === (s.displayMode || 'scifi'));
+  });
+  document.querySelectorAll('#bgModeGrid .mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.bgmode === (s.bgMode || 'stars'));
+  });
+
+  const bgColorRow = document.getElementById('bgColorRow');
+  const bgColorEl = document.getElementById('setBgColor');
+  if(bgColorRow) bgColorRow.style.display = (s.bgMode === 'solid') ? 'flex' : 'none';
+  if(bgColorEl && document.activeElement !== bgColorEl) bgColorEl.value = s.bgColor || '#0a0f1c';
+
+  const bgImageRow = document.getElementById('bgImageRow');
+  if(bgImageRow) bgImageRow.style.display = (s.bgMode === 'image') ? 'flex' : 'none';
+  const bgThumb = document.getElementById('bgPreviewThumb');
+  const bgInfo = document.getElementById('bgPreviewInfo');
+  if(bgThumb && bgInfo){
+    if(s.bgImageData){
+      bgThumb.style.backgroundImage = `url(${s.bgImageData})`;
+      bgInfo.textContent = '✓ มีรูปอยู่แล้ว';
+    } else {
+      bgThumb.style.backgroundImage = 'none';
+      bgThumb.style.background = 'rgba(0,0,0,.4)';
+      bgInfo.textContent = 'ยังไม่มีรูป — กด 📷 เพื่ออัปโหลด';
+    }
+  }
+
+  const numAnimSelect = document.getElementById('setNumAnim');
+  if(numAnimSelect && document.activeElement !== numAnimSelect) numAnimSelect.value = s.numAnim || 'pop';
+  const fontSelect = document.getElementById('setFontFamily');
+  if(fontSelect && document.activeElement !== fontSelect) fontSelect.value = s.fontFamily || 'Orbitron';
+
+  // Auto-cycle button state
+  const btnAutoCycle = document.getElementById('btnAutoCycle');
+  const cycleLabel = document.getElementById('cycleStateLabel');
+  if(btnAutoCycle){
+    btnAutoCycle.classList.toggle('active', !!s.autoCycleAnim);
+  }
+  if(cycleLabel){
+    cycleLabel.textContent = s.autoCycleAnim ? 'ON' : 'OFF';
   }
 }
 
@@ -1724,22 +2366,17 @@ function renderHistory(){
 }
 function replayCall(num){
   if(isNaN(num)) return;
-  ensureAudio();
-  flashSoundWave(3000);
+  ensureAudio(); flashSoundWave(3000);
   enqueueCall({ num, vip: false, repeats: 1 });
   showToast(`🔊 เล่นเสียง คิว ${fmtNum(num)}`);
 }
 function renderAutoStatus(){
-  const el = document.getElementById('autoStatus');
-  const txt = document.getElementById('autoStatusText');
-  const tg = document.getElementById('toggleAuto');
+  const el = document.getElementById('autoStatus'), txt = document.getElementById('autoStatusText'), tg = document.getElementById('toggleAuto');
   if(!el) return;
   if(state.settings.autoCallEnabled){
     el.classList.add('active'); tg.classList.add('on');
-    const r = state.settings.autoCallCurrentRound;
-    const total = state.settings.autoCallRounds;
-    const count = state.settings.autoCallCount;
-    const repeat = state.settings.autoCallRepeat;
+    const r = state.settings.autoCallCurrentRound, total = state.settings.autoCallRounds;
+    const count = state.settings.autoCallCount, repeat = state.settings.autoCallRepeat;
     txt.textContent = `ทำงาน · รอบ ${r}${total>0?`/${total}`:''} · ${count} คิว · ซ้ำ ${repeat}x`;
   } else {
     el.classList.remove('active'); tg.classList.remove('on');
@@ -1759,21 +2396,17 @@ function renderPrayerPanel(){
 }
 function renderControl(){
   renderHero(); renderHistory(); renderAutoStatus(); renderPrayerPanel(); renderLogo();
+  renderTvSettings();
   const s = state.settings;
   const setVal = (id, v) => {
     const e = document.getElementById(id);
     if(e && document.activeElement !== e) e.value = v;
   };
-  setVal('setName', s.name);
-  setVal('setStart', s.startNumber);
-  setVal('inpInterval', s.autoCallInterval);
-  setVal('inpCount', s.autoCallCount);
-  setVal('inpRounds', s.autoCallRounds);
-  setVal('inpRepeat', s.autoCallRepeat);
-  setVal('inpSeqDelay', s.autoCallSequenceDelay);
-  setVal('inpRepDelay', s.autoCallRepeatDelay);
-  setVal('inpQuickDelay', s.quickDelay);
-  setVal('inpPrayerReminder', s.prayerReminderMinutes);
+  setVal('setName', s.name); setVal('setStart', s.startNumber);
+  setVal('inpInterval', s.autoCallInterval); setVal('inpCount', s.autoCallCount);
+  setVal('inpRounds', s.autoCallRounds); setVal('inpRepeat', s.autoCallRepeat);
+  setVal('inpSeqDelay', s.autoCallSequenceDelay); setVal('inpRepDelay', s.autoCallRepeatDelay);
+  setVal('inpQuickDelay', s.quickDelay); setVal('inpPrayerReminder', s.prayerReminderMinutes);
   setVal('setVolume', Math.round(s.volume*100));
   const sl = document.getElementById('setLang'); if(sl) sl.value = s.language;
   const sp = document.getElementById('setShowPrev'); if(sp) sp.value = s.showPrev;
@@ -1816,23 +2449,15 @@ function setupNumInputs(){
   document.querySelectorAll('.num-input').forEach(wrap => {
     const input = wrap.querySelector('input[type="number"]');
     if(!input) return;
-    const dec = wrap.querySelector('.dec');
-    const inc = wrap.querySelector('.inc');
+    const dec = wrap.querySelector('.dec'), inc = wrap.querySelector('.inc');
     const clamp = (v) => {
-      const min = parseInt(input.min) || 0;
-      const max = parseInt(input.max) || 9999;
+      const min = parseInt(input.min) || 0, max = parseInt(input.max) || 9999;
       return Math.max(min, Math.min(max, v));
     };
-    if(dec) dec.onclick = () => {
-      const v = parseInt(input.value) || 0;
-      input.value = clamp(v - 1);
-      input.dispatchEvent(new Event('change'));
-    };
-    if(inc) inc.onclick = () => {
-      const v = parseInt(input.value) || 0;
-      input.value = clamp(v + 1);
-      input.dispatchEvent(new Event('change'));
-    };
+    if(dec) dec.onclick = () => { const v = parseInt(input.value) || 0;
+      input.value = clamp(v - 1); input.dispatchEvent(new Event('change')); };
+    if(inc) inc.onclick = () => { const v = parseInt(input.value) || 0;
+      input.value = clamp(v + 1); input.dispatchEvent(new Event('change')); };
   });
 }
 
@@ -1857,7 +2482,6 @@ function bindEvents(){
   document.getElementById('btnTV').onclick = () => {
     window.open('./tv.html', '_blank', 'width=1600,height=900');
   };
-
   document.querySelectorAll('.quick-btn').forEach(btn => {
     btn.onclick = () => quickAction(parseInt(btn.dataset.count));
   });
@@ -1868,10 +2492,9 @@ function bindEvents(){
     document.getElementById('logoFileInput').click();
   };
   document.getElementById('logoFileInput').onchange = async (e) => {
-    const file = e.target.files[0];
-    if(!file) return;
+    const file = e.target.files[0]; if(!file) return;
     try{
-      const dataUrl = await processLogoFile(file);
+      const dataUrl = await processLogoFile(file, 200);
       state.settings.logoData = dataUrl;
       saveState(); renderLogo();
       showToast('📷 เปลี่ยนโลโก้แล้ว');
@@ -1900,14 +2523,12 @@ function bindEvents(){
   };
 
   const bindNum = (id, key, min, max) => {
-    const el = document.getElementById(id);
-    if(!el) return;
+    const el = document.getElementById(id); if(!el) return;
     const handler = () => {
       let v = parseInt(el.value);
       if(isNaN(v)) v = min;
       v = Math.max(min, Math.min(max, v));
-      el.value = v;
-      state.settings[key] = v;
+      el.value = v; state.settings[key] = v;
       saveState(); renderAutoStatus();
     };
     el.onchange = handler; el.onblur = handler;
@@ -1932,29 +2553,24 @@ function bindEvents(){
     saveState(); renderAll();
   };
   document.getElementById('setLang').onchange = (e) => {
-    state.settings.language = e.target.value;
-    saveState(); renderAll();
+    state.settings.language = e.target.value; saveState(); renderAll();
   };
   document.getElementById('toggleVoice').onclick = (e) => {
     state.settings.voiceEnabled = !state.settings.voiceEnabled;
-    e.currentTarget.classList.toggle('on', state.settings.voiceEnabled);
-    saveState();
+    e.currentTarget.classList.toggle('on', state.settings.voiceEnabled); saveState();
   };
   document.getElementById('toggleChime').onclick = (e) => {
     state.settings.chimeEnabled = !state.settings.chimeEnabled;
-    e.currentTarget.classList.toggle('on', state.settings.chimeEnabled);
-    saveState();
+    e.currentTarget.classList.toggle('on', state.settings.chimeEnabled); saveState();
   };
   document.getElementById('setVolume').oninput = (e) => {
     state.settings.volume = e.target.value/100; saveState();
   };
   document.getElementById('setShowPrev').onchange = (e) => {
-    state.settings.showPrev = parseInt(e.target.value);
-    saveState(); renderAll();
+    state.settings.showPrev = parseInt(e.target.value); saveState(); renderAll();
   };
   document.getElementById('setShowNext').onchange = (e) => {
-    state.settings.showNext = parseInt(e.target.value);
-    saveState(); renderAll();
+    state.settings.showNext = parseInt(e.target.value); saveState(); renderAll();
   };
   document.querySelectorAll('.theme-swatch').forEach(sw => {
     sw.onclick = () => {
@@ -1964,6 +2580,8 @@ function bindEvents(){
       showToast(`เปลี่ยนธีม: ${sw.getAttribute('aria-label')}`);
     };
   });
+
+  bindTvSettings();
 
   document.addEventListener('keydown', (e) => {
     if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
@@ -1976,6 +2594,7 @@ function bindEvents(){
     if(e.code === 'Digit2') quickAction(2);
     if(e.code === 'Digit3') quickAction(3);
     if(e.code === 'Digit5') quickAction(5);
+    if(e.code === 'KeyX') randomizeAnim();
   });
 
   document.querySelectorAll('.mobile-tab button').forEach(b => {
@@ -1996,6 +2615,22 @@ function init(){
   if(typeof state.callEventNum !== 'number') state.callEventNum = -1;
   if(typeof state.announceSeq !== 'number') state.announceSeq = 0;
   if(typeof state.settings.quickDelay !== 'number') state.settings.quickDelay = 1;
+  if(!state.tvSettings) state.tvSettings = JSON.parse(JSON.stringify(DEFAULT_STATE.tvSettings));
+  if(!state.tvSettings.displayMode) state.tvSettings.displayMode = 'scifi';
+  if(!state.tvSettings.bgMode) state.tvSettings.bgMode = 'stars';
+  if(!state.tvSettings.bgColor) state.tvSettings.bgColor = '#0a0f1c';
+  if(!state.tvSettings.numAnim) state.tvSettings.numAnim = 'pop';
+  if(!state.tvSettings.fontFamily) state.tvSettings.fontFamily = 'Orbitron';
+  if(typeof state.tvSettings.autoCycleAnim !== 'boolean') state.tvSettings.autoCycleAnim = false;
+  if(typeof state.tvSettings.numSize !== 'number') state.tvSettings.numSize = 19;
+  if(typeof state.tvSettings.prevSize !== 'number') state.tvSettings.prevSize = 3.4;
+  if(typeof state.tvSettings.nextSize !== 'number') state.tvSettings.nextSize = 4.2;
+  if(typeof state.tvSettings.prevY !== 'number') state.tvSettings.prevY = 0;
+  if(typeof state.tvSettings.nextY !== 'number') state.tvSettings.nextY = 0;
+  if(typeof state.tvSettings.mainY !== 'number') state.tvSettings.mainY = 0;
+  if(typeof state.tvSettings.gap !== 'number') state.tvSettings.gap = 1.2;
+  if(typeof state.tvSettings.tilt !== 'number') state.tvSettings.tilt = 28;
+  if(typeof state.tvSettings.previewSeq !== 'number') state.tvSettings.previewSeq = 0;
   if(!state.queue.called && state.queue.current < state.settings.startNumber - 1){
     state.queue.current = state.settings.startNumber - 1;
   }
@@ -2027,3 +2662,4 @@ document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
+
